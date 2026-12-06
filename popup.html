@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Patricia IA</title>
+<style>
+  :root {
+    --bg: #f8f9fa;
+    --card: #fff;
+    --text: #202124;
+    --muted: #5f6368;
+    --border: #dadce0;
+    --primary: #1a73e8;
+    --primary-hover: #1557b0;
+    --danger: #d93025;
+  }
+  [data-theme="dark"] {
+    --bg: #202124;
+    --card: #2d2e32;
+    --text: #e8eaed;
+    --muted: #9aa0a6;
+    --border: #5f6368;
+    --primary: #8ab4f8;
+    --primary-hover: #aecbfa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Arial, sans-serif;
+    width: 380px;
+    padding: 12px;
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.2s, color 0.2s;
+  }
+  h3 { margin: 0 0 2px 0; font-size: 16px; }
+  .perfil { font-size: 11px; color: var(--muted); margin-bottom: 10px; }
+  .actions { display: flex; gap: 8px; margin-bottom: 8px; }
+  button {
+    flex: 1; padding: 8px 10px; border: none; border-radius: 6px;
+    cursor: pointer; font-weight: bold; font-size: 13px;
+    background: var(--primary); color: #fff;
+  }
+  button.secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+  button.secondary:hover { background: #f1f3f4; }
+  [data-theme="dark"] button.secondary:hover { background: #3c3f43; }
+  #btnParar { background: #e8eaed; color: var(--text); border: 1px solid var(--border); }
+  [data-theme="dark"] #btnParar { background: #3c3f43; color: var(--text); border: 1px solid var(--border); }
+  #btnTema { flex: 0 0 36px; padding: 8px; font-size: 16px; }
+  .input-row { display: flex; gap: 6px; margin-bottom: 8px; }
+  .input-row input { flex: 1; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--text); }
+  .input-row input::placeholder { color: var(--muted); opacity: 0.7; }
+  .settings { margin-bottom: 8px; padding: 8px; background: var(--card); border: 1px solid var(--border); border-radius: 6px; font-size: 12px; }
+  .settings label { display: flex; align-items: center; gap: 6px; margin: 4px 0; cursor: pointer; }
+  .settings input[type=range] { flex: 1; }
+  .status { font-size: 12px; color: var(--muted); margin-top: 4px; min-height: 16px; }
+  .box {
+    background: var(--card); border: 1px solid var(--border); border-radius: 6px;
+    padding: 8px; margin-top: 8px; font-size: 13px;
+    max-height: 220px; overflow-y: auto; white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+  .historico { max-height: 260px; overflow-y: auto; }
+  .msg { margin: 6px 0; padding: 6px 8px; border-radius: 6px; font-size: 13px; line-height: 1.4; }
+  .msg.eu { background: var(--primary); color: #fff; margin-left: 20px; text-align: right; }
+  .msg.patricia { background: var(--card); border: 1px solid var(--border); color: var(--text); margin-right: 20px; }
+  .msg .quem { font-weight: bold; font-size: 11px; opacity: 0.8; margin-bottom: 2px; }
+  .acoes-baixo { display: flex; gap: 6px; margin-top: 8px; font-size: 11px; }
+  .acoes-baixo button { flex: 1; padding: 4px 6px; font-size: 11px; }
+  .rapidos { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .rapidos button { flex: 0 0 auto; padding: 4px 8px; font-size: 11px; background: var(--card); color: var(--text); border: 1px solid var(--border); }
+  .rapidos button:hover { background: #f1f3f4; }
+  [data-theme="dark"] .rapidos button:hover { background: #3c3f43; }
+  .contador { font-size: 10px; color: var(--muted); margin-top: 4px; text-align: right; }
+  .digitando { font-size: 12px; color: var(--primary); font-style: italic; min-height: 16px; margin-top: 4px; }
+  .falando { font-size: 12px; color: var(--primary); font-style: italic; min-height: 16px; margin-top: 4px; display: none; }
+  .falando.visivel { display: block; }
+  .digitando-pontos::after { content: ""; animation: digitar 1.5s infinite; }
+  @keyframes digitar { 0%, 60%, 100% { content: ""; } 30% { content: "."; } 45% { content: ".."; } 60% { content: "..."; } }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+</style>
+</head>
+<body>
+  <h3>🎤 Patricia (IA Local)</h3>
+  <div class="perfil">Santo André • 12/01/1978 • Capricórnio</div>
+
+  <div class="actions">
+    <button id="btnOuvir">🎙️ Chamar Patricia</button>
+    <button id="btnParar">🔇 Parar</button>
+    <button id="btnTema" title="Alternar tema">🌙</button>
+  </div>
+
+  <div class="settings">
+    <label><input type="checkbox" id="chkVoz" checked /> Voz falada</label>
+    <label><input type="checkbox" id="chkSom" checked /> Som da Patricia</label>
+    <label><input type="checkbox" id="chkInternet" checked /> Buscar na internet</label>
+    <label>Voz <select id="selectVoz" style="padding:2px 4px;border:1px solid var(--border);border-radius:3px;font-size:11px;background:var(--card);color:var(--text);"></select></label>
+    <span id="avisoVoz" style="font-size:10px;color:#d93025;margin-left:6px;display:none;">⚠ Voz masculina detectada (não há feminina instalada)</span>
+    <label>Velocidade <input type="range" id="rangeRate" min="0.5" max="1.5" step="0.1" value="1.03" /></label>
+    <label>Tom <input type="range" id="rangePitch" min="0.5" max="1.5" step="0.1" value="1.12" /></label>
+  </div>
+
+  <div class="nome-usuario" style="margin-bottom:8px;padding:6px;background:var(--card);border:1px solid var(--border);border-radius:6px;font-size:12px;">
+    <label style="display:flex;align-items:center;gap:6px;">Seu nome <input type="text" id="inputNome" placeholder="Como você se chama?" style="flex:1;padding:2px 4px;border:1px solid var(--border);border-radius:3px;font-size:11px;" /></label>
+  </div>
+
+  <div class="rapidos" id="botoesRapidos"></div>
+
+  <div class="input-row">
+    <input type="text" id="textInput" placeholder="Digite sua pergunta..." />
+    <button id="btnEnviar">Enviar</button>
+  </div>
+
+  <div class="digitando" id="digitando"></div>
+  <div class="status" id="status">Diga "Patricia" seguido da sua pergunta.</div>
+
+  <div id="avisoMicrofone" style="display:none;margin-top:6px;padding:8px;background:#fff3cd;border:1px solid #ffeeba;border-radius:6px;font-size:12px;color:#856404;">
+    <strong>Microfone negado.</strong> Use o campo de texto acima para escrever para a Patricia, ou libere o microfone no cadeado da barra de endereços do Chrome.
+  </div>
+
+  <div class="box historico" id="historico"></div>
+  <div class="contador" id="contador"></div>
+
+  <div class="acoes-baixo">
+    <button id="btnRepetir" class="secondary">🔁 Repetir última</button>
+    <button id="btnLimpar" class="secondary">Limpar histórico</button>
+    <button id="btnExportar" class="secondary">Exportar JSON</button>
+    <button id="btnExportarTxt" class="secondary">Exportar TXT</button>
+  </div>
+
+  <div class="falando" id="indicadorVoz"></div>
+
+  <div class="box" id="respostaBox"><strong>Patricia:</strong> Só respondo quando você me chamar pelo nome.</div>
+
+  <audio id="somPatricia" src="voz-patricia.ogg" preload="auto"></audio>
+
+  <script src="popup.js"></script>
+</body>
+</html>

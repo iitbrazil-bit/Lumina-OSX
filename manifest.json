@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Lumina OS X",
+  "short_name": "Lumina OS X",
+  "version": "7.0.0",
+  "description": "Lumina OS X — sistema operacional móvel simulado, com aplicativos, módulos e recursos integrados.",
+  "minimum_chrome_version": "116",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Abrir Lumina OS X",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "optional_permissions": [
+    "bookmarks"
+  ],
+  "host_permissions": [
+    "https://api.open-meteo.com/*",
+    "https://geocoding-api.open-meteo.com/*"
+  ]
+}

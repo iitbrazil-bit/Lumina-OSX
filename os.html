@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumina OS X</title>
+  <link rel="stylesheet" href="os.css">
+  <link rel="stylesheet" href="themes.css">
+</head>
+<body>
+  <div class="iphone-frame" id="device">
+    <div class="brightness-overlay" id="brightnessOverlay"></div>
+    <div class="physical-action-btn" id="physicalActionBtn" title="Action Button: Alternar Modo Silencioso"></div>
+    <button type="button" class="hw-btn hw-mute" id="hwBtnMute" title="Silencioso" aria-label="Alternar silencioso"></button>
+    <button type="button" class="hw-btn hw-vol-up" id="hwBtnVolUp" title="Aumentar volume" aria-label="Aumentar volume"></button>
+    <button type="button" class="hw-btn hw-vol-down" id="hwBtnVolDown" title="Diminuir volume" aria-label="Diminuir volume"></button>
+    <button type="button" class="hw-btn hw-power" id="hwBtnPower" title="Botão lateral: bloquear / StandBy" aria-label="Botão lateral: bloquear ou StandBy"></button>
+    <div class="wallpaper" id="wallpaper"></div>
+
+    <header class="status-bar" id="statusBar">
+      <div class="status-time" id="statusClock">09:41</div>
+
+      <div class="dynamic-island" id="dynamicIsland" title="Toque para expandir">
+        <div class="island-collapsed">
+          <div class="island-camera"></div>
+          <div class="island-sensor"></div>
+          <div class="island-status-icon" id="islandMiniIcon"></div>
+        </div>
+        <div class="island-expanded" id="islandExpanded">
+          <div class="island-content-left">
+            <span class="island-app-icon" id="islandAppIcon">🎵</span>
+            <div class="island-text">
+              <strong id="islandTitle">Velar X1 Music</strong>
+              <small id="islandSubtitle">Spatial Audio 2027</small>
+            </div>
+          </div>
+          <div class="island-content-right">
+            <div class="island-wave">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <span class="island-count-badge" id="islandCountBadge" hidden></span>
+          </div>
+          <div class="island-progress-track" id="islandProgressTrack" hidden>
+            <div class="island-progress-fill" id="islandProgressFill"></div>
+          </div>
+        </div>
+        <div class="island-expanded-panel" id="islandExpandedPanel" hidden>
+          <div class="island-exp-row">
+            <strong id="islandExpTitle">Lumina OS X • Live Activity</strong>
+            <span class="island-focus-pill" id="islandExpFocusBadge">Foco: Off</span>
+          </div>
+          <div class="island-exp-actions">
+            <button type="button" id="islandBtnPrev" title="Faixa anterior" aria-label="Faixa anterior">⏮</button>
+            <button type="button" id="islandBtnPlay" title="Tocar ou pausar" aria-label="Tocar ou pausar">⏯</button>
+            <button type="button" id="islandBtnNext" title="Próxima faixa" aria-label="Próxima faixa">⏭</button>
+            <button type="button" id="islandBtnTimer" title="Temporizador de 1 minuto" aria-label="Temporizador de 1 minuto">⏱</button>
+            <button type="button" id="islandBtnVoice" title="Gravador de voz" aria-label="Gravador de voz">🎙</button>
+            <button type="button" id="islandBtnWallet" title="Carteira" aria-label="Carteira">💳</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="status-icons" id="statusIcons">
+        <span class="signal-icon" title="Sinal 7G">●●●●</span>
+        <span class="wifi-icon" title="Wi-Fi 7">
+          <svg viewBox="0 0 24 24"><path d="M12 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-4.9-3.2c2.7-2.7 7.1-2.7 9.8 0l1.4-1.4c-3.5-3.5-9.1-3.5-12.6 0l1.4 1.4zm-3.5-3.5c4.7-4.7 12.2-4.7 16.9 0l1.4-1.4c-5.4-5.5-14.3-5.5-19.7 0l1.4 1.4z" fill="currentColor"/></svg>
+        </span>
+        <div class="battery-capsule" title="Bateria 100%">
+          <div class="battery-level" id="batteryLevel"></div>
+          <span class="battery-text" id="batteryText">100</span>
+        </div>
+      </div>
+    </header>
+
+    <button type="button" class="btn-control-trigger" id="btnControlTrigger" title="Abrir Central de Controle" aria-label="Abrir Central de Controle">
+      <span></span>
+    </button>
+
+
+    <section class="screen lock-screen active" id="lockScreen">
+      <div class="lock-header">
+        <div class="face-id-indicator" id="faceIdLock">
+          <svg viewBox="0 0 24 24" class="lock-icon" id="lockIconSvg">
+            <path d="M12 17c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6-9h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6z" fill="currentColor"/>
+          </svg>
+          <span class="face-id-label" id="faceIdStatus" aria-live="polite">Face ID</span>
+        </div>
+        <div class="lock-date" id="lockDate">domingo, 22 de novembro</div>
+        <div class="lock-clock" id="lockClock">09:41</div>
+      </div>
+
+      <div class="lock-widgets">
+        <div class="lock-widget">
+          <span class="widget-icon" id="lockIcon">☀️</span>
+          <div class="widget-info">
+            <strong id="lockTemp">--°</strong>
+            <small id="lockCity">São Paulo</small>
+          </div>
+        </div>
+        <div class="lock-widget">
+          <span class="widget-icon">⚡</span>
+          <div class="widget-info">
+            <strong>100%</strong>
+            <small>MagSafe</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="lock-notification" id="lockNotification">
+        <div class="notif-header">
+          <span class="notif-app" id="notifApp">💬 MENSAGENS</span>
+          <span class="notif-time" id="notifTime">Agora</span>
+        </div>
+        <div class="notif-body">
+          <strong id="notifTitle">Tim Cook</strong>
+          <p id="notifBody">O Lumina OS X com arquitetura neural está pronto. Toque para desbloquear.</p>
+        </div>
+      </div>
+
+      <div class="lock-notifications" id="lockNotifications" aria-live="polite"></div>
+
+      <div class="lock-actions">
+        <button type="button" class="btn-lock-circle" id="btnFlashlight" title="Lanterna" aria-label="Lanterna">
+          <svg viewBox="0 0 24 24"><path d="M6 2h12v3l-4 4v11a2 2 0 0 1-2 2 2 2 0 0 1-2-2V9L6 5V2zm2 2v.5l4 4 4-4V4H8z" fill="currentColor"/></svg>
+        </button>
+        <div class="swipe-hint" id="btnUnlockSwipe">
+          <div class="swipe-bar"></div>
+          <span>Clique ou deslize para desbloquear</span>
+        </div>
+        <button type="button" class="btn-lock-circle" id="btnCameraQuick" title="Câmera" data-open-app="camera" aria-label="Câmera">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z" fill="currentColor"/></svg>
+        </button>
+      </div>
+
+      <div class="passcode-pad" id="passcodePad" hidden>
+        <div class="passcode-dots" id="passcodeDots"></div>
+        <div class="passcode-grid" id="passcodeGrid"></div>
+        <button type="button" class="passcode-cancel" id="passcodeCancel">Cancelar</button>
+      </div>
+    </section>
+
+    <section class="screen home-screen" id="homeScreen">
+      
+
+      <div class="home-widgets">
+        <div class="card-widget widget-weather-big" data-widget="weather" data-open-app="weather">
+          <div class="w-top">
+            <span class="w-city" id="wCity">São Paulo</span>
+            <span class="w-temp" id="wTemp">--°</span>
+          </div>
+          <div class="w-bottom">
+            <span class="w-cond" id="wCond">Carregando...</span>
+            <span class="w-range" id="wRange"></span>
+          </div>
+          <div class="w-extra" id="weatherExtra"></div>
+        </div>
+
+        <div class="card-widget widget-agenda-big" data-widget="agenda" data-open-app="calendar">
+          <div class="a-top">
+            <span>📅 Agenda</span>
+            <small id="wAgendaCount">0</small>
+          </div>
+          <strong id="wAgendaNext">Sem eventos</strong>
+          <small id="wAgendaSub">Toque para abrir</small>
+          <div class="w-extra" id="agendaExtra"></div>
+        </div>
+
+        <div class="card-widget widget-music-big" data-widget="music" data-open-app="music">
+          <div class="m-art">🎵</div>
+          <div class="m-meta">
+            <strong>Spatial Beats</strong>
+            <small>Velar X1 Music 2027</small>
+            <div class="m-mini-controls">
+              <button type="button" class="w-mini-btn" id="btnWidgetPrev" title="Faixa anterior" aria-label="Faixa anterior">⏮</button>
+              <button type="button" class="w-mini-btn" id="btnWidgetPlay" title="Tocar ou pausar" aria-label="Tocar ou pausar">▶</button>
+              <button type="button" class="w-mini-btn" id="btnWidgetNext" title="Próxima faixa" aria-label="Próxima faixa">⏭</button>
+              <span class="m-badge">TOCANDO</span>
+            </div>
+          </div>
+          <div class="w-extra" id="musicExtra"></div>
+        </div>
+
+        <div class="card-widget widget-saude" data-widget="saude" data-open-app="health">
+          <div class="a-top">
+            <span>❤️ Saúde</span>
+            <button type="button" class="w-water-btn" id="btnWidgetAddAgua" title="Adicionar um copo de água" aria-label="Adicionar um copo de água">💧 +1</button>
+          </div>
+          <strong id="widgetSaudeResumo">6.420 passos • 5/8 água</strong>
+          <small>Toque para abrir</small>
+          <div class="w-extra" id="saudeExtra"></div>
+        </div>
+
+        <div class="card-widget widget-pilha" data-widget="pilha" data-open-app="weather">
+          <div class="a-top"><span id="pilhaTitulo">☀️ Tempo</span><span class="pilha-dots" id="pilhaDots" role="group" aria-label="Itens da pilha"></span></div>
+          <strong id="pilhaTexto">—</strong>
+        </div>
+
+        <div class="card-widget widget-sistema" data-widget="sistema" data-open-app="settings">
+          <span>⚙️ Sistema</span>
+          <strong id="widgetSistemaResumo">Foco: Nenhum • v7.0.0</strong>
+        </div>
+      </div>
+
+      <div class="home-viewport" id="homeViewport">
+        <div class="home-pages" id="homePages">
+          <div class="apps-grid" id="appsGrid">
+            <div class="app-item" data-app="calculator">
+              <div class="app-icon icon-calculator"><svg viewBox="0 0 64 64" width="74%" height="74%" aria-hidden="true">
+      <g fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-weight="600" font-size="14" text-anchor="middle">
+        <text x="16" y="21">−</text><text x="32" y="21">×</text><text x="48" y="21">÷</text>
+        <text x="16" y="37">7</text><text x="32" y="37">8</text><text x="48" y="37">9</text>
+        <text x="16" y="53">4</text><text x="32" y="53">5</text><text x="48" y="53">6</text>
+      </g>
+      <rect x="41" y="42" width="14" height="15" rx="7.5" fill="#FF9F0A"/>
+      <text x="48" y="53.5" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">=</text>
+    </svg></div>
+              <span class="app-label">Calculadora</span>
+            </div>
+            <div class="app-item" data-app="notes">
+              <div class="app-icon icon-notes"><svg viewBox="0 0 64 64" width="84%" height="84%" aria-hidden="true">
+      <rect x="7" y="6" width="50" height="52" rx="10" fill="#FFFFFF"/>
+      <rect x="7" y="6" width="50" height="13" rx="6" fill="#FFCC00"/>
+      <line x1="13" y1="27" x2="51" y2="27" stroke="#D1D1D6" stroke-width="1.8"/>
+      <line x1="13" y1="36" x2="51" y2="36" stroke="#D1D1D6" stroke-width="1.8"/>
+      <line x1="13" y1="45" x2="42" y2="45" stroke="#D1D1D6" stroke-width="1.8"/>
+    </svg></div>
+              <span class="app-label">Notas</span>
+            </div>
+            <div class="app-item" data-app="weather">
+              <div class="app-icon icon-weather"><svg viewBox="0 0 64 64" width="78%" height="78%" aria-hidden="true">
+      <circle cx="24" cy="23" r="11" fill="#FFD60A"/>
+      <path d="M22 48h23a9 9 0 0 0 1.4-17.9A13 13 0 0 0 21.5 26 10 10 0 0 0 22 48z" fill="#FFFFFF"/>
+    </svg></div>
+              <span class="app-label">Tempo</span>
+            </div>
+            <div class="app-item" data-app="music">
+              <div class="app-icon icon-music"><svg viewBox="0 0 64 64" width="66%" height="66%" aria-hidden="true">
+      <path d="M25 45V18l22-5v26" fill="none" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="20" cy="45" rx="6" ry="4.5" fill="#FFFFFF"/>
+      <ellipse cx="42" cy="39" rx="6" ry="4.5" fill="#FFFFFF"/>
+    </svg></div>
+              <span class="app-label">Spotify</span>
+            </div>
+            <div class="app-item" data-app="siri">
+              <div class="app-icon icon-siri"><div class="siri-orb-mini"></div></div>
+              <span class="app-label">Siri 27</span>
+            </div>
+            <div class="app-item" data-app="camera">
+              <div class="app-icon icon-camera"><svg viewBox="0 0 64 64" width="76%" height="76%" aria-hidden="true">
+      <rect x="8" y="17" width="48" height="33" rx="8" fill="#F2F2F7"/>
+      <path d="M22 17l3.5-6h13l3.5 6" fill="#E5E5EA"/>
+      <circle cx="32" cy="33.5" r="10.5" fill="#1C1C1E"/>
+      <circle cx="32" cy="33.5" r="6.5" fill="#3A3A3C"/>
+      <circle cx="29.5" cy="31" r="2.2" fill="#64D2FF" opacity="0.85"/>
+    </svg></div>
+              <span class="app-label">Câmera</span>
+            </div>
+            <div class="app-item" data-app="photos">
+              <div class="app-icon icon-photos"><svg viewBox="0 0 64 64" width="80%" height="80%" aria-hidden="true">
+      <g transform="translate(32 32)">
+        <ellipse cx="0" cy="-12" rx="6.5" ry="11.5" fill="#FF2D55" opacity="0.85"/>
+        <ellipse cx="0" cy="-12" rx="6.5" ry="11.5" fill="#FF9500" opacity="0.85" transform="rotate(45)"/>
+        <ellipse cx="0" cy="-12" rx="6.5" ry="11.5" fill="#FFCC00" opacity="0.85" transform="rotate(90)"/>
+        <ellipse cx="0" cy="-12" rx="6.5" ry="11.5" fill="#34C759" opacity="0.85" transform="rotate(135)"/>
+        <ellipse cx="0" cy="-12" rx="6.5" ry="11.5" fill="#00C7BE" opacity="0.85" transform="rotate(180)"/>
+        <ellipse cx="0" cy="-12" rx="6.5" ry="11.5" fill="#007AFF" opacity="0.85" transform="rotate(225)"/>
+        <ellipse cx="0" cy="-12" rx="6.5" ry="11.5" fill="#5856D6" opacity="0.85" transform="rotate(270)"/>
+        <ellipse cx="0" cy="-12" rx="6.5" ry="11.5" fill="#AF52DE" opacity="0.85" transform="rotate(315)"/>
+      </g>
+    </svg></div>
+              <span class="app-label">Fotos</span>
+            </div>
+            <div class="app-item" data-app="appstore">
+              <div class="app-icon icon-appstore"><svg viewBox="0 0 64 64" width="74%" height="74%" aria-hidden="true">
+      <g stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round">
+        <line x1="32" y1="12" x2="15" y2="48"/>
+        <line x1="32" y1="12" x2="49" y2="48"/>
+        <line x1="12" y1="40" x2="52" y2="40"/>
+      </g>
+    </svg></div>
+              <span class="app-label">App Store</span>
+            </div>
+            <div class="app-item" data-app="calendar">
+              <div class="app-icon icon-calendar"><span class="app-emoji">📅</span></div>
+              <span class="app-label">Calendário</span>
+            </div>
+            <div class="app-item" data-app="clock">
+              <div class="app-icon icon-clock"><svg viewBox="0 0 64 64" width="84%" height="84%" aria-hidden="true">
+      <circle cx="32" cy="32" r="26" fill="#111113" stroke="#FFFFFF" stroke-width="2.5"/>
+      <g stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round">
+        <line x1="32" y1="9" x2="32" y2="13"/>
+        <line x1="32" y1="51" x2="32" y2="55"/>
+        <line x1="9" y1="32" x2="13" y2="32"/>
+        <line x1="51" y1="32" x2="55" y2="32"/>
+      </g>
+      <line x1="32" y1="32" x2="32" y2="17" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+      <line x1="32" y1="32" x2="43" y2="32" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+      <line x1="32" y1="36" x2="22" y2="43" stroke="#FF9F0A" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="32" cy="32" r="2.8" fill="#FF9F0A"/>
+    </svg></div>
+              <span class="app-label">Relógio</span>
+            </div>
+            <div class="app-item" data-app="whatsapp">
+              <div class="app-icon icon-whatsapp"><svg viewBox="0 0 64 64" width="78%" height="78%" aria-hidden="true">
+      <path d="M32 10c-12.15 0-22 9.4-22 21 0 3.7 1 7.2 2.8 10.3L10 53l12.1-3.1c3 1.6 6.4 2.5 9.9 2.5 12.15 0 22-9.4 22-21S44.15 10 32 10z" fill="#25D366" stroke="#FFFFFF" stroke-width="2.4"/>
+      <path d="M23.5 22.5c-.6-1.3-1.2-1.3-1.8-1.3h-1.5c-.5 0-1.4.2-2.1 1-.7.8-2.7 2.6-2.7 6.4s2.8 7.4 3.2 7.9c.4.5 5.4 8.5 13.3 11.6 6.6 2.6 7.9 2.1 9.3 2 1.4-.1 4.6-1.9 5.2-3.7.7-1.8.7-3.4.5-3.7-.2-.3-.8-.5-1.7-1-.9-.5-5.2-2.6-6-2.9-.8-.3-1.4-.5-2 .5-.6 1-2.3 2.9-2.8 3.5-.5.6-1 .7-1.9.2-.9-.5-3.7-1.4-7-4.3-2.6-2.3-4.3-5.1-4.8-6-.5-.9-.1-1.3.4-1.8.4-.4.9-1.1 1.4-1.6.5-.5.6-.9 1-1.5.3-.6.1-1.1-.1-1.6-.2-.5-2-4.8-2.7-6.5z" fill="#FFFFFF"/>
+    </svg></div>
+              <span class="app-label">WhatsApp</span>
+            </div>
+            <div class="app-item" data-app="chrome">
+              <div class="app-icon icon-chrome"><svg viewBox="0 0 64 64" width="80%" height="80%" aria-hidden="true">
+      <circle cx="32" cy="32" r="24" fill="#FFFFFF"/>
+      <path d="M32 8a24 24 0 0 1 20.8 12H32z" fill="#EA4335"/>
+      <path d="M52.8 20A24 24 0 0 1 21.5 54.6L32 36.5z" fill="#FBBC05"/>
+      <path d="M21.5 54.6A24 24 0 0 1 11.2 20l10.5 18.2z" fill="#34A853"/>
+      <circle cx="32" cy="32" r="10.5" fill="#FFFFFF"/>
+      <circle cx="32" cy="32" r="8.2" fill="#4285F4"/>
+    </svg></div>
+              <span class="app-label">Chrome</span>
+            </div>
+            <div class="app-item" data-app="instagram">
+              <div class="app-icon icon-instagram"><svg viewBox="0 0 64 64" width="76%" height="76%" aria-hidden="true">
+      <rect x="11" y="11" width="42" height="42" rx="12" fill="none" stroke="#FFFFFF" stroke-width="4.2"/>
+      <circle cx="32" cy="32" r="10" fill="none" stroke="#FFFFFF" stroke-width="4.2"/>
+      <circle cx="44.5" cy="19.5" r="2.8" fill="#FFFFFF"/>
+    </svg></div>
+              <span class="app-label">Instagram</span>
+            </div>
+            <div class="app-item" data-app="maps">
+              <div class="app-icon icon-maps"><svg viewBox="0 0 64 64" width="84%" height="84%" aria-hidden="true">
+      <rect x="8" y="8" width="48" height="48" rx="11" fill="#F2F2F7"/>
+      <path d="M8 22h48M8 40h48M24 8v48M42 8v48" stroke="#D1D1D6" stroke-width="3"/>
+      <path d="M8 48L24 34l18 8 14-12" fill="none" stroke="#30B0C7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M24 34l18-12 14-6" fill="none" stroke="#FF9F0A" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="24" cy="34" r="5" fill="#007AFF" stroke="#FFFFFF" stroke-width="2"/>
+    </svg></div>
+              <span class="app-label">Mapas</span>
+            </div>
+            <div class="app-item" data-app="files">
+              <div class="app-icon icon-files"><svg viewBox="0 0 64 64" width="78%" height="78%" aria-hidden="true">
+      <path d="M10 18c0-2.5 2-4.5 4.5-4.5h12l4.5 5h18.5c2.5 0 4.5 2 4.5 4.5V46c0 2.5-2 4.5-4.5 4.5h-35c-2.5 0-4.5-2-4.5-4.5V18z" fill="#64D2FF"/>
+      <path d="M10 25h44v21c0 2.5-2 4.5-4.5 4.5h-35c-2.5 0-4.5-2-4.5-4.5V25z" fill="#32ADE6"/>
+    </svg></div>
+              <span class="app-label">Arquivos</span>
+            </div>
+                        <div class="app-item" data-app="wallet">
+              <div class="app-icon icon-wallet">
+                <svg viewBox="0 0 64 64" width="76%" height="76%" aria-hidden="true">
+                  <rect x="10" y="14" width="44" height="36" rx="8" fill="#1C1C1E"/>
+                  <rect x="14" y="18" width="36" height="8" rx="3" fill="#007AFF"/>
+                  <rect x="14" y="23" width="36" height="8" rx="3" fill="#34C759"/>
+                  <rect x="14" y="28" width="36" height="8" rx="3" fill="#FF9500"/>
+                  <path d="M10 33h15a7 7 0 0 0 14 0h15v11a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6V33z" fill="#2C2C2E"/>
+                </svg>
+              </div>
+              <span class="app-label">Carteira</span>
+            </div>
+                        <div class="app-item" data-app="voice">
+              <div class="app-icon icon-voice">
+                <svg viewBox="0 0 64 64" width="78%" height="78%" aria-hidden="true">
+                  <rect x="8" y="8" width="48" height="48" rx="12" fill="#1C1C1E"/>
+                  <g stroke="#FF3B30" stroke-width="3" stroke-linecap="round">
+                    <line x1="16" y1="28" x2="16" y2="36"/>
+                    <line x1="22" y1="21" x2="22" y2="43"/>
+                    <line x1="28" y1="15" x2="28" y2="49"/>
+                    <line x1="34" y1="24" x2="34" y2="40"/>
+                    <line x1="40" y1="18" x2="40" y2="46"/>
+                    <line x1="46" y1="27" x2="46" y2="37"/>
+                  </g>
+                </svg>
+              </div>
+              <span class="app-label">Gravador</span>
+            </div>
+                        <div class="app-item" data-app="shortcuts">
+              <div class="app-icon icon-shortcuts">
+                <svg viewBox="0 0 64 64" width="76%" height="76%" aria-hidden="true">
+                  <polygon points="22,12 46,12 34,30 48,30 20,54 27,34 15,34" fill="#FFFFFF"/>
+                </svg>
+              </div>
+              <span class="app-label">Atalhos</span>
+            </div>
+                        <div class="app-item" data-app="health">
+              <div class="app-icon icon-health">
+                <svg viewBox="0 0 64 64" width="76%" height="76%" aria-hidden="true">
+                  <rect x="8" y="8" width="48" height="48" rx="14" fill="#FFFFFF"/>
+                  <path d="M32 46s-14-8.8-14-18.2C18 22.8 22 19 26.8 19c2.9 0 4.6 1.5 5.2 2.5.6-1 2.3-2.5 5.2-2.5C42 19 46 22.8 46 27.8 46 37.2 32 46 32 46z" fill="#FF2D55"/>
+                </svg>
+              </div>
+              <span class="app-label">Saúde</span>
+            </div>
+            <div class="app-item" data-app="settings">
+              <div class="app-icon icon-settings"><svg viewBox="0 0 64 64" width="80%" height="80%" aria-hidden="true">
+      <g fill="#E5E5EA" stroke="#636366" stroke-width="1.2">
+        <circle cx="32" cy="32" r="14"/>
+        <rect x="29" y="6" width="6" height="10" rx="2"/>
+        <rect x="29" y="48" width="6" height="10" rx="2"/>
+        <rect x="6" y="29" width="10" height="6" rx="2"/>
+        <rect x="48" y="29" width="10" height="6" rx="2"/>
+        <rect x="29" y="6" width="6" height="10" rx="2" transform="rotate(45 32 32)"/>
+        <rect x="29" y="48" width="6" height="10" rx="2" transform="rotate(45 32 32)"/>
+        <rect x="29" y="6" width="6" height="10" rx="2" transform="rotate(-45 32 32)"/>
+        <rect x="29" y="48" width="6" height="10" rx="2" transform="rotate(-45 32 32)"/>
+      </g>
+      <circle cx="32" cy="32" r="7.5" fill="#636366"/>
+    </svg></div>
+              <span class="app-label">Ajustes</span>
+            </div>
+          </div>
+          <div class="apps-grid apps-grid-2" id="appsGrid2"></div>
+        </div>
+      </div>
+
+      <button type="button" class="edit-done" id="btnEdicaoConcluir" hidden>OK</button>
+
+      <div class="page-dots">
+        <span class="dot active" data-page="0"></span>
+        <span class="dot" data-page="1"></span>
+      </div>
+
+      <nav class="dock-container" id="dockContainer" aria-label="Dock">
+        <div class="dock-item app-item" data-app="phone" title="Telefone">
+          <div class="app-icon icon-phone"><svg viewBox="0 0 64 64" width="70%" height="70%" aria-hidden="true">
+      <path d="M21 14c-1.8 0-3.5.9-4.5 2.4l-2 3c-1.1 1.7-1.2 3.8-.3 5.6 3.5 7.2 9.3 13 16.5 16.5 1.8.9 3.9.8 5.6-.3l3-2c1.5-1 2.4-2.7 2.4-4.5 0-1.4-.7-2.7-1.9-3.5l-4.2-2.8c-1.2-.8-2.8-.7-3.9.2l-1.8 1.5c-.6.5-1.5.5-2.1.1-2.8-1.9-5.2-4.3-7.1-7.1-.4-.6-.4-1.5.1-2.1l1.5-1.8c.9-1.1 1-2.7.2-3.9l-2.8-4.2C23.7 14.7 22.4 14 21 14z" fill="#FFFFFF"/>
+    </svg></div>
+        </div>
+        <div class="dock-item app-item" data-app="chrome" title="Chrome">
+          <div class="app-icon icon-chrome"><svg viewBox="0 0 64 64" width="80%" height="80%" aria-hidden="true">
+      <circle cx="32" cy="32" r="24" fill="#FFFFFF"/>
+      <path d="M32 8a24 24 0 0 1 20.8 12H32z" fill="#EA4335"/>
+      <path d="M52.8 20A24 24 0 0 1 21.5 54.6L32 36.5z" fill="#FBBC05"/>
+      <path d="M21.5 54.6A24 24 0 0 1 11.2 20l10.5 18.2z" fill="#34A853"/>
+      <circle cx="32" cy="32" r="10.5" fill="#FFFFFF"/>
+      <circle cx="32" cy="32" r="8.2" fill="#4285F4"/>
+    </svg></div>
+        </div>
+        <div class="dock-item app-item" data-app="messages" title="Mensagens">
+          <div class="app-icon icon-messages"><svg viewBox="0 0 64 64" width="74%" height="74%" aria-hidden="true">
+      <path d="M32 14c-11.6 0-21 7.6-21 17 0 4.6 2.3 8.8 6 11.9-.5 3.1-2 6.2-4.4 8.6 3.8-.3 7.7-1.6 10.9-3.6 2.7.8 5.5 1.2 8.5 1.2 11.6 0 21-7.6 21-17s-9.4-16.9-20.6-16.9z" fill="#FFFFFF"/>
+    </svg></div>
+        </div>
+        <div class="dock-item app-item" data-app="music" title="Música">
+          <div class="app-icon icon-music"><svg viewBox="0 0 64 64" width="66%" height="66%" aria-hidden="true">
+      <path d="M25 45V18l22-5v26" fill="none" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="20" cy="45" rx="6" ry="4.5" fill="#FFFFFF"/>
+      <ellipse cx="42" cy="39" rx="6" ry="4.5" fill="#FFFFFF"/>
+    </svg></div>
+        </div>
+      </nav>
+    </section>
+
+    <div class="control-center" id="controlCenter">
+      <div class="cc-header">
+        <span>Central de Controle Lumina OS X</span>
+        <button type="button" class="btn-cc-close" id="btnCcClose" aria-label="Fechar Central de Controle">✕</button>
+      </div>
+
+            <div class="spotlight-bar-wrap cc-spotlight">
+        <input type="search" id="spotlightInput" class="spotlight-input" placeholder="Spotlight: buscar apps, notas, eventos..." autocomplete="off" aria-label="Buscar no Spotlight">
+        <div class="spotlight-results" id="spotlightResults" hidden></div>
+      </div>
+      <div class="cc-card cc-focus-card">
+        <div class="cc-focus-head">
+          <span>🌙 Modos de Foco</span>
+          <small id="ccFocusStatus">Nenhum</small>
+        </div>
+        <div class="cc-focus-pills" id="ccFocusPills">
+          <button type="button" class="notes-chip ativo" data-focus-mode="Nenhum">Off</button>
+          <button type="button" class="notes-chip" data-focus-mode="Trabalho">💼 Trabalho</button>
+          <button type="button" class="notes-chip" data-focus-mode="Sono">😴 Sono</button>
+          <button type="button" class="notes-chip" data-focus-mode="Pessoal">🌿 Pessoal</button>
+        </div>
+      </div>
+      <div class="cc-grid">
+        <div class="cc-card cc-connectivity">
+          <div class="cc-btn-circle" id="toggleAirplane" title="Modo Avião">✈️</div>
+          <div class="cc-btn-circle active" id="toggleCellular" title="Rede 7G">📶</div>
+          <div class="cc-btn-circle active" id="toggleWifi" title="Wi-Fi">📡</div>
+          <div class="cc-btn-circle active" id="toggleBluetooth" title="Bluetooth">ᛒ</div>
+        </div>
+
+        <div class="cc-card cc-media">
+          <span class="media-title">Velar X1 Spatial Audio</span>
+          <span class="media-artist">Synth Wave 2027</span>
+          <div class="media-controls">
+            <button type="button" id="ccMediaPrev">⏮</button>
+            <button type="button" id="ccMediaPlay">⏯</button>
+            <button type="button" id="ccMediaNext">⏭</button>
+          </div>
+        </div>
+
+        <div class="cc-slider-card">
+          <label for="sliderBrightness">☀️ Brilho</label>
+          <input type="range" id="sliderBrightness" min="30" max="100" value="100" class="vertical-slider">
+        </div>
+
+        <div class="cc-slider-card">
+          <label for="sliderVolume">🔊 Volume</label>
+          <input type="range" id="sliderVolume" min="0" max="100" value="85" class="vertical-slider">
+        </div>
+
+        <div class="cc-small-btn" id="btnCcTorch">🔦 Lanterna</div>
+        <div class="cc-small-btn" id="btnCcCalc" data-open-app="calculator">🔢 Calc</div>
+        <div class="cc-small-btn" id="btnCcDark">🌙 Noturno</div>
+        <div class="cc-small-btn" id="btnCcSwitcher">🗂️ Recentes</div>
+      </div>
+    </div>
+
+    <div class="app-window" id="appCalculator">
+      <header class="app-header">
+        <span class="app-title">Calculadora</span>
+        <button type="button" class="calc-hist-btn" id="calcHistBtn" aria-label="Histórico de contas">🕘</button>
+        <button type="button" class="btn-close-app" data-close-app>✕</button>
+      </header>
+      <div class="calc-hist-panel" id="calcHistPanel" hidden>
+        <div class="calc-hist-top"><span>Histórico</span><span><button type="button" id="calcHistLimpar">Limpar</button> <button type="button" id="calcHistFechar">Fechar</button></span></div>
+        <div id="calcHistLista"></div>
+      </div>
+      <div class="calc-screen">
+        <div class="calc-display" id="calcDisplay">0</div>
+        <div class="calc-history" id="calcHistory" style="font-size:11px;opacity:.5;min-height:14px;text-align:right;padding:2px 8px;"></div>
+        <div class="calc-keypad">
+          <button type="button" class="calc-btn op-fn" data-calc="clear">AC</button>
+          <button type="button" class="calc-btn op-fn" data-calc="sign">±</button>
+          <button type="button" class="calc-btn op-fn" data-calc="percent">%</button>
+          <button type="button" class="calc-btn op-math" data-calc="/">÷</button>
+          <button type="button" class="calc-btn num" data-calc="7">7</button>
+          <button type="button" class="calc-btn num" data-calc="8">8</button>
+          <button type="button" class="calc-btn num" data-calc="9">9</button>
+          <button type="button" class="calc-btn op-math" data-calc="*">×</button>
+          <button type="button" class="calc-btn num" data-calc="4">4</button>
+          <button type="button" class="calc-btn num" data-calc="5">5</button>
+          <button type="button" class="calc-btn num" data-calc="6">6</button>
+          <button type="button" class="calc-btn op-math" data-calc="-">−</button>
+          <button type="button" class="calc-btn num" data-calc="1">1</button>
+          <button type="button" class="calc-btn num" data-calc="2">2</button>
+          <button type="button" class="calc-btn num" data-calc="3">3</button>
+          <button type="button" class="calc-btn op-math" data-calc="+">+</button>
+          <button type="button" class="calc-btn num zero" data-calc="0">0</button>
+          <button type="button" class="calc-btn num" data-calc=".">,</button>
+          <button type="button" class="calc-btn op-math equals" data-calc="=">=</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-window" id="appNotes">
+      <header class="app-header">
+        <span class="app-title">Notas</span>
+        <button type="button" class="btn-close-app" data-close-app>✕</button>
+      </header>
+      <div class="notes-body" id="notesListaView">
+        <div class="notes-toolbar">
+          <button type="button" class="btn-new-note" id="btnNewNote">+ Nova Nota</button>
+          <span class="notes-count" id="notesCount">0 notas</span>
+        </div>
+        <input type="search" id="notesBusca" class="notes-search" placeholder="Buscar nas notas" aria-label="Buscar nas notas">
+        <div class="notes-pastas" id="notesPastas"></div>
+        <div class="notes-add-pasta" id="notesAddPastaRow" hidden>
+          <input type="text" id="notesNovaPasta" placeholder="Nome da pasta" maxlength="20" aria-label="Nome da pasta">
+          <button type="button" id="btnNotesSalvarPasta">OK</button>
+        </div>
+        <div class="notes-lista" id="notesLista"></div>
+      </div>
+      <div class="notes-body" id="notesEditorView" hidden>
+        <div class="notes-editor-top">
+          <button type="button" class="notes-voltar" id="btnNotesVoltar">‹ Notas</button>
+          <select id="notesPastaSel" class="notes-pasta-sel" aria-label="Pasta da nota"></select>
+          <button type="button" class="notes-apagar" id="btnNotesApagar" aria-label="Apagar nota">🗑</button>
+        </div>
+        <textarea id="notesEditor" placeholder="Comece a digitar sua nota no Lumina OS X..."></textarea>
+        <div class="notes-footer" style="padding:6px 12px;font-size:11px;opacity:.6;text-align:right;">
+          <span id="notesCharCount">0 caracteres</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-window" id="appWeather">
+      <header class="app-header">
+        <span class="app-title">Tempo</span>
+        <button type="button" class="btn-close-app" data-close-app>✕</button>
+      </header>
+      <div class="weather-body">
+        <div class="w-cidade-troca">
+          <button type="button" class="w-trocar-btn" id="btnTrocarCidade">Trocar cidade ›</button>
+          <div class="w-busca" id="wBusca" hidden>
+            <div class="w-busca-linha">
+              <input type="search" id="wBuscaInput" placeholder="Nome da cidade" maxlength="60" aria-label="Nome da cidade">
+              <button type="button" id="wBuscaOk">Buscar</button>
+            </div>
+            <div id="wBuscaResultados" class="w-busca-resultados"></div>
+            <small id="wBuscaStatus" class="w-busca-status" role="status"></small>
+          </div>
+        </div>
+        <div class="w-main">
+          <h2 id="weatherCidade">São Paulo</h2>
+          <div class="w-giant-temp" id="weatherTemp">--°</div>
+          <p class="w-description" id="weatherDesc">Carregando...</p>
+        </div>
+        <div class="w-forecast-card">
+          <h3>Previsão para 5 dias</h3>
+          <div id="forecastList"><div class="forecast-vazia">Carregando a previsão…</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-window" id="appMusic">
+      <header class="app-header">
+        <span class="app-title">Música</span>
+        <button type="button" class="btn-close-app" data-close-app>✕</button>
+      </header>
+      <div class="music-player-view">
+        <div class="album-art-big"><div class="art-graphic">🎵</div></div>
+        <div class="track-details">
+          <h2 id="musicTitle">Spatial Cyber Odyssey</h2>
+          <p id="musicArtist">Velar X1 Vision Soundscape 2027</p>
+        </div>
+        <div class="track-progress"><div class="progress-bar-fill" id="musicProgress"></div></div>
+        <div class="track-times">
+          <span id="musicTempoAtual">01:15</span>
+          <span id="musicTempoTotal">03:42</span>
+        </div>
+        <div class="music-controls-row">
+          <button type="button" class="m-btn" id="btnPrevMusic">⏮</button>
+          <button type="button" class="m-btn play-circle" id="btnPlayMusic">▶</button>
+          <button type="button" class="m-btn" id="btnNextMusic">⏭</button>
+        </div>
+      </div>
+      <div class="music-volume">
+        <span aria-hidden="true">🔈</span>
+        <input type="range" id="musicVolume" min="0" max="100" value="85" aria-label="Volume">
+        <span aria-hidden="true">🔊</span>
+      </div>
+      <div class="music-list" id="musicList"></div>
+    </div>
+
+    <div class="app-window" id="appSiri">
+      <header class="app-header">
+        <span class="app-title">Siri 27 Neural</span>
+        <button type="button" class="btn-close-app" data-close-app>✕</button>
+      </header>
+      <div class="siri-body">
+        <div class="siri-orb" id="siriOrb"></div>
+        <div class="siri-chat-log" id="siriChatLog">
+          <div class="siri-msg bot">Olá! Sou a Siri 27 com inteligência Velar X1 Neural. Como posso ajudar você hoje?</div>
+        </div>
+        <div class="siri-sugestoes" id="siriSugestoes"></div>
+        <form class="siri-input-row" id="formSiri">
+          <input type="text" id="inputSiri" placeholder="Pergunte algo à Siri..." autocomplete="off">
+          <button type="submit">Enviar</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="app-window" id="appSafari">
+      <header class="app-header">
+        <span class="app-title">Safari</span>
+        <button type="button" class="btn-close-app" data-close-app>✕</button>
+      </header>
+      <div class="safari-body">
+        <div class="safari-view" id="safariView">
+          <div class="safari-favorites">
+            <h3>Favoritos</h3>
+            <div class="fav-grid">
+              <a href="#" class="fav-item" data-url="https://www.apple.com"><span>🍎</span>Velar X1</a>
+              <a href="#" class="fav-item" data-url="https://google.com"><span>🔍</span>Google</a>
+              <a href="#" class="fav-item" data-url="https://github.com"><span>🐙</span>GitHub</a>
+              <a href="#" class="fav-item" data-url="https://ge.globo.com"><span>⚽</span>Esporte</a>
+            </div>
+            <div class="safari-card-news">
+              <h4>Destaques do Dia</h4>
+              <p>Navegador unificado conectado às abas e favoritos do Chrome.</p>
+            </div>
+          </div>
+        </div>
+        <div class="safari-bottom-bar">
+          <input type="text" class="safari-url" id="safariUrlInput" value="apple.com" placeholder="Pesquisar ou digitar endereço">
+          <button type="button" class="btn-safari-reload">🔄</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-window app-camera-window" id="appCamera">
+      <header class="camera-top-bar">
+        <span>⚡ Flash Auto</span>
+        <span>HDR Neural</span>
+        <button type="button" class="btn-close-app" data-close-app>✕</button>
+      </header>
+      <div class="camera-viewfinder" id="cameraViewfinder">
+        <video id="cameraVideo" autoplay playsinline muted></video>
+        <canvas id="cameraCanvas" hidden></canvas>
+        <div class="camera-msg" id="cameraMsg" hidden></div>
+        <div class="camera-grid-lines">
+          <div class="c-line c-h1"></div><div class="c-line c-h2"></div>
+          <div class="c-line c-v1"></div><div class="c-line c-v2"></div>
+        </div>
+        <div class="camera-focus-ring" id="cameraFocusRing"></div>
+        <div class="camera-flash-overlay" id="cameraFlashOverlay"></div>
+        <div class="camera-subject">
+          <div class="spatial-cube"></div>
+          <span>Modo Espacial Velar X1 2027</span>
+        </div>
+      </div>
+      <div class="camera-bottom-bar">
+        <div class="camera-modes">
+          <span>CINEMATOGRÁFICO</span><span>VÍDEO</span><span class="mode-active">FOTO</span><span>RETRATO</span><span>ESPACIAL</span>
+        </div>
+        <div class="camera-zoom-row" style="display:flex;align-items:center;gap:8px;padding:6px 12px;">
+          <span style="font-size:11px;">🔍</span>
+          <input type="range" id="cameraZoom" min="1" max="3" step="0.1" value="1" style="flex:1;">
+        </div>
+        <div class="camera-shutter-row">
+          <div class="camera-last-photo" id="cameraThumbnail">🖼️</div>
+          <button type="button" class="camera-shutter-btn" id="btnShutter" title="Tirar Foto" aria-label="Tirar Foto"><span class="shutter-inner"></span></button>
+          <button type="button" class="camera-flip-btn" id="btnCameraFlip" title="Girar Câmera" aria-label="Girar Câmera">🔄</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-window" id="appPhone">
+      <header class="app-header">
+        <span class="app-title">Telefone</span>
+        <button type="button" class="btn-close-app" data-close-app>✕</button>
+      </header>
+      <div class="phone-body">
+        <div class="dialer-recents" id="dialerRecents" aria-label="Contatos e chamadas recentes"></div>
+        <div class="dialer-screen">
+          <button type="button" class="btn-dialer-add" id="btnDialerAddContact" title="Adicionar número">+</button>
+          <div class="dialer-number" id="dialerDisplay" data-placeholder="Digite um número"></div>
+          <button type="button" class="btn-dialer-delete" id="btnDialerDelete" title="Apagar dígito">⌫</button>
+        </div>
+        <div class="dialer-keypad">
+          <button type="button" class="dial-btn" data-key="1"><strong>1</strong><small>&nbsp;</small></button>
+          <button type="button" class="dial-btn" data-key="2"><strong>2</strong><small>ABC</small></button>
+          <button type="button" class="dial-btn" data-key="3"><strong>3</strong><small>DEF</small></button>
+          <button type="button" class="dial-btn" data-key="4"><strong>4</strong><small>GHI</small></button>
+          <button type="button" class="dial-btn" data-key="5"><strong>5</strong><small>JKL</small></button>
+          <button type="button" class="dial-btn" data-key="6"><strong>6</strong><small>MNO</small></button>
+          <button type="button" class="dial-btn" data-key="7"><strong>7</strong><small>PQRS</small></button>
+          <button type="button" class="dial-btn" data-key="8"><strong>8</strong><small>TUV</small></button>
+          <button type="button" class="dial-btn" data-key="9"><strong>9</strong><small>WXYZ</small></button>
+          <button type="button" class="dial-btn" data-key="*"><strong>*</strong><small>&nbsp;</small></button>
+          <button type="button" class="dial-btn" data-key="0"><strong>0</strong><small>+</small></button>
+          <button type="button" class="dial-btn" data-key="#"><strong>#</strong><small>&nbsp;</small></button>
+        </div>
+                <div class="dialer-history-header">
+          <span>Recentes</span>
+          <button type="button" class="dialer-clear-hist-btn" id="btnClearCallHistory">Limpar</button>
+        </div>
+        <div class="dialer-call-history" id="dialerCallHistory" aria-label="Histórico de chamadas"></div>
+        <div class="dialer-call-row">
+          <button type="button" class="btn-call-start" id="btnCallStart" aria-label="Ligar">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="#fff"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="active-call-overlay" id="activeCallOverlay">
+        <div class="call-contact-name" id="callTargetName">Tim Cook</div>
+        <div class="call-timer" id="callDuration">Chamando...</div>
+        <div class="call-action-grid">
+          <button type="button" class="call-act-btn" id="btnCallMute">🔇<small>Mudo</small></button>
+          <button type="button" class="call-act-btn" id="btnCallKeypad">🔢<small>Teclado</small></button>
+          <button type="button" class="call-act-btn" id="btnCallSpeaker">🔊<small>Viva-voz</small></button>
+        </div>
+                <div class="in-call-keypad" id="inCallKeypad" hidden>
+          <button type="button" class="in-call-key" data-incall-key="1">1</button>
+          <button type="button" class="in-call-key" data-incall-key="2">2</button>
+          <button type="button" class="in-call-key" data-incall-key="3">3</button>
+          <button type="button" class="in-call-key" data-incall-key="4">4</button>
+          <button type="button" class="in-call-key" data-incall-key="5">5</button>
+          <button type="button" class="in-call-key" data-incall-key="6">6</button>
+          <button type="button" class="in-call-key" data-incall-key="7">7</button>
+          <button type="button" class="in-call-key" data-incall-key="8">8</button>
+          <button type="button" class="in-call-key" data-incall-key="9">9</button>
+          <button type="button" class="in-call-key" data-incall-key="*">*</button>
+          <button type="button" class="in-call-key" data-incall-key="0">0</button>
+          <button type="button" class="in-call-key" data-incall-key="#">#</button>
+        </div>
+        <button type="button" class="btn-call-end" id="btnCallEnd" aria-label="Encerrar chamada">
+          <svg viewBox="0 0 24 24"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08c-.18-.17-.29-.42-.29-.7 0-.28.11-.53.29-.71C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28-.79-.74-1.69-1.36-2.67-1.85-.33-.16-.56-.5-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z" fill="#fff"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="app-window" id="appMessages">
+      <header class="imessage-header">
+        <button type="button" class="btn-close-app" data-close-app>✕</button>
+        <div class="imessage-contact-info">
+          <div class="imessage-avatar">TC</div>
+          <strong>Tim Cook</strong>
+          <small>iMessage</small>
+        </div>
+        <span class="imessage-facetime">📹</span>
+      </header>
+      <div class="imessage-chat" id="imessageChat">
+        <div class="msg-bubble incoming">
+          O novo Lumina OS X é o maior salto da história da computação. O que achou da interface?
+          <span class="msg-time">09:41</span>
+        </div>
+      </div>
+      <form class="imessage-input-bar" id="formImessage">
+        <span class="imessage-plus">+</span>
+        <input type="text" id="inputImessage" placeholder="iMessage" autocomplete="off">
+        <button type="submit" class="imessage-send-btn">↑</button>
+      </form>
+    </div>
+
+    <div class="app-window" id="appPhotos">
+      <header class="app-header">
+        <span class="app-title">Fotos</span>
+        <button type="button" class="btn-close-app" data-close-app>✕</button>
+      </header>
+      <div class="photos-body">
+        <div class="photos-tabs">
+          <span class="p-tab active">Para Você</span>
+          <span class="p-tab">Álbuns</span>
+          <span class="p-tab">Buscar</span>
+        </div>
+        <div class="photos-section-title">Memórias em Destaque</div>
+                <div class="photos-filter-bar" id="photosFilterBar">
+          <button type="button" class="notes-chip ativo" data-photo-filter="all">Todas</button>
+          <button type="button" class="notes-chip" data-photo-filter="captured">Capturadas</button>
+        </div>
+        <div class="photos-grid">
+          <div class="photo-card" data-photo="1"><div class="photo-thumb thumb-keynote"><div class="photo-overlay"><strong>Velar X1 Keynote 27</strong><small>Steve Jobs Theater</small></div></div></div>
+          <div class="photo-card" data-photo="2"><div class="photo-thumb thumb-stadium"><div class="photo-overlay"><strong>Final no Maracanã</strong><small>Futebol ao Vivo</small></div></div></div>
+          <div class="photo-card" data-photo="3"><div class="photo-thumb thumb-space"><div class="photo-overlay"><strong>Galáxia Vision</strong><small>Telescópio Espacial</small></div></div></div>
+          <div class="photo-card" data-photo="4"><div class="photo-thumb thumb-neon"><div class="photo-overlay"><strong>Cyber Studio 2027</strong><small>Luzes e Hologramas</small></div></div></div>
+        </div>
+      </div>
+    </div>
+
+        <div class="app-window" id="appMaps">
+      <header class="app-header">
+        <span class="app-title">Mapas</span>
+        <button type="button" class="btn-close-app" data-close-app>✕</button>
+      </header>
+      <div class="maps-body">
+        <input type="search" id="mapsBuscaInput" class="notes-search" placeholder="Buscar locais ou parques..." aria-label="Buscar locais ou parques">
+        <div class="maps-canvas" id="mapsCanvas"></div>
+        <div class="maps-info-card" id="mapsInfoCard"></div>
+        <form class="cal-form" id="formMapAdd">
+          <input type="text" id="mapNovoNome" placeholder="Novo marcador..." autocomplete="off">
+          <input type="text" id="mapNovaCat" placeholder="Categoria" maxlength="18" style="max-width:92px;">
+          <button type="submit">+</button>
+        </form>
+        <div class="maps-lista" id="mapsListaLocais"></div>
+      </div>
+    </div>
+
+    <div class="app-window" id="appFiles">
+      <header class="app-header">
+        <span class="app-title">Arquivos</span>
+        <button type="button" class="btn-close-app" data-close-app>✕</button>
+      </header>
+      <div class="files-body">
+        <div class="notes-pastas" id="filesPastas"></div>
+        <form class="cal-form" id="formNovoArquivo">
+          <input type="text" id="fileNovoNome" placeholder="Nome do arquivo (ex: notas.txt)" autocomplete="off">
+          <button type="submit">+</button>
+        </form>
+        <input type="text" id="fileNovoConteudo" class="loc-input" placeholder="Conteúdo rápido do arquivo...">
+        <div class="files-lista" id="filesLista"></div>
+        <div class="file-preview-box" id="filePreviewBox" hidden>
+          <div class="file-preview-head">
+            <strong id="filePreviewTitle">Arquivo</strong>
+            <button type="button" id="btnFilePreviewClose" class="cal-del-btn">✕</button>
+          </div>
+          <pre id="filePreviewContent"></pre>
+        </div>
+        <div class="cal-section">
+          <div class="cal-section-head"><strong>Backup & Dados (JSON)</strong></div>
+          <div class="loc-coords">
+            <button type="button" id="btnExportarJson" class="loc-btn">Exportar JSON</button>
+            <label for="inputImportarJson" class="loc-btn loc-btn-sec" style="text-align:center;box-sizing:border-box;cursor:pointer;">Importar JSON</label>
+            <input type="file" id="inputImportarJson" accept=".json,application/json" hidden>
+          </div>
+          <small id="filesStatus" class="loc-status" role="status"></small>
+        </div>
+      </div>
+    </div>
+
+        <div class="app-window" id="appWallet">
+      <header class="app-header">
+        <span class="app-title">Carteira</span>
+        <button type="button" class="btn-close-app" data-close-app>✕</button>
+      </header>
+      <div class="wallet-body">
+        <div class="wallet-cards-stack" id="walletCardsStack"></div>
+        <div class="maps-info-card" id="walletCardDetail"></div>
+        <form class="cal-form" id="formWalletAdd" style="flex-wrap:wrap;">
+          <input type="text" id="walletNovoTitulo" placeholder="Novo cartão ou passe..." autocomplete="off">
+          <input type="text" id="walletNovoSub" placeholder="Detalhe / Final" style="max-width:110px;">
+          <input type="text" id="walletNovoSaldo" placeholder="Saldo" style="max-width:74px;">
+          <button type="submit">+</button>
+        </form>
+      </div>
+    </div>
+
+        <div class="app-window" id="appVoice">
+      <header class="app-header">
+        <span class="app-title">Gravador de Voz</span>
+        <button type="button" class="btn-close-app" data-close-app>✕</button>
+      </header>
+      <div class="voice-body">
+        <div class="voice-recorder-box">
+          <div class="voice-timer" id="voiceRecordTimer">00:00</div>
+          <div class="voice-wave-bars" id="voiceWaveBars">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <input type="text" id="voiceMemoTitulo" class="loc-input" placeholder="Título opcional da gravação...">
+          <button type="button" id="btnRecordVoice" class="voice-rec-btn" aria-label="Gravar ou parar áudio">●</button>
+        </div>
+        <div class="voice-memos-lista" id="voiceMemosLista"></div>
+      </div>
+    </div>
+
+        <div class="app-window" id="appShortcuts">
+      <header class="app-header">
+        <span class="app-title">Atalhos</span>
+        <button type="button" class="btn-close-app" data-close-app>✕</button>
+      </header>
+      <div class="shortcuts-body">
+        <form class="cal-form" id="formNovoAtalho" style="flex-wrap:wrap;">
+          <input type="text" id="shortcutNovoNome" placeholder="Nome da automação..." autocomplete="off">
+          <select id="shortcutNovoFoco" class="notes-chip" style="padding:7px 8px;">
+            <option value="Trabalho">Foco: Trabalho</option>
+            <option value="Sono">Foco: Sono</option>
+            <option value="Pessoal">Foco: Pessoal</option>
+            <option value="Nenhum">Foco: Off</option>
+          </select>
+          <select id="shortcutNovoWp" class="notes-chip" style="padding:7px 8px;">
+            <option value="auto">Céu: Auto</option>
+            <option value="manha">Manhã</option>
+            <option value="tarde">Tarde</option>
+            <option value="noite">Noite</option>
+          </select>
+          <button type="submit">+</button>
+        </form>
+        <div class="shortcuts-lista" id="shortcutsLista"></div>
+      </div>
+    </div>
+
+        <div class="app-window" id="appHealth">
+      <header class="app-header">
+        <span class="app-title">Saúde & Atividade</span>
+        <button type="button" class="btn-close-app" data-close-app>✕</button>
+      </header>
+      <div class="health-body">
+        <div class="health-rings-row">
+          <div class="health-ring-card">
+            <span class="ring-dot move"></span>
+            <strong id="saudeRingMovePct">63%</strong>
+            <small>Mover</small>
+          </div>
+          <div class="health-ring-card">
+            <span class="ring-dot ex"></span>
+            <strong id="saudeRingExPct">62%</strong>
+            <small>Exercício</small>
+          </div>
+          <div class="health-ring-card">
+            <span class="ring-dot steps"></span>
+            <strong id="saudeRingStepsPct">64%</strong>
+            <small>Passos</small>
+          </div>
+        </div>
+
+        <div class="health-metrics-list">
+          <div class="health-metric-row">
+            <span>👟 Passos</span>
+            <strong id="saudePassosVal">6.420 / 10.000</strong>
+          </div>
+          <div class="health-metric-row">
+            <span>🔥 Calorias Ativas</span>
+            <strong id="saudeKcalVal">380 / 600 kcal</strong>
+          </div>
+          <div class="health-metric-row">
+            <span>⏱️ Exercício</span>
+            <strong id="saudeExVal">28 / 45 min</strong>
+          </div>
+          <div class="health-metric-row">
+            <span>💧 Hidratação</span>
+            <strong id="saudeAguaVal">5 / 8 copos</strong>
+          </div>
+        </div>
+
+                <form class="health-goals-form" id="formSaudeMetas">
+          <strong class="health-goals-title">Metas Diárias</strong>
+          <div class="health-goals-inputs">
+            <label>Passos<input type="number" id="metaPassosInput" min="1000" step="500"></label>
+            <label>Água<input type="number" id="metaAguaInput" min="1" max="30"></label>
+            <label>Treino (min)<input type="number" id="metaExInput" min="5" max="300"></label>
+          </div>
+          <button type="submit" class="loc-btn">Salvar Metas</button>
+        </form>
+        <div class="health-actions-grid">
+          <button type="button" class="loc-btn" id="btnSaudeAddPassos">+1.000 Passos</button>
+          <button type="button" class="loc-btn" id="btnSaudeAddAgua">+1 Água</button>
+          <button type="button" class="loc-btn loc-btn-sec" id="btnSaudeAddEx">+10 Min Treino</button>
+          <button type="button" class="loc-btn loc-btn-sec" id="btnSaudeReset">Zerar Dia</button>
+        </div>
+      </div>
+    </div>
+
+        <div class="app-window" id="appPhotosGallery">
+      <header class="app-header">
+        <span class="app-title">Fotos</span>
+        <button type="button" class="btn-close-app" data-close-app>✕</button>
+      </header>
+      <div class="photos-body">
+        <div class="photos-filter-bar" id="photosFilterBar">
+          <button type="button" class="notes-chip ativo" data-photo-filter="all">Todas</button>
+          <button type="button" class="notes-chip" data-photo-filter="fav">Favoritas</button>
+          <button type="button" class="notes-chip" data-photo-filter="warm">Quente</button>
+          <button type="button" class="notes-chip" data-photo-filter="fresh">Fresco</button>
+          <button type="button" class="notes-chip" data-photo-filter="night">Noturno</button>
+        </div>
+        <div class="photos-gallery-grid" id="photosGalleryGrid"></div>
+      </div>
+    </div>
+
+    <div class="app-window" id="appSettings">
+      <header class="app-header">
+        <span class="app-title">Ajustes</span>
+        <button type="button" class="btn-close-app" data-close-app>✕</button>
+      </header>
+      <div class="set-busca">
+        <input type="search" id="setBusca" placeholder="Pesquisar ajustes" aria-label="Pesquisar ajustes">
+      </div>
+      <div class="set-atalhos" id="setAtalhos"></div>
+      <div class="settings-body">
+        <div class="settings-profile-card">
+          <div class="profile-avatar" id="setUsuarioAvatar">Z</div>
+          <div class="profile-info">
+            <strong id="setUsuario">Zakira</strong>
+            <small>ID Velar X1, iCloud+ e Mídia</small>
+          </div>
+          <span class="profile-arrow">›</span>
+        </div>
+
+        <div class="settings-section">
+          <div class="setting-row">
+            <div class="set-icon-label"><span class="set-badge set-airplane">✈️</span>Modo Avião</div>
+            <input type="checkbox" id="setAirplane">
+          </div>
+          <div class="setting-row">
+            <div class="set-icon-label"><span class="set-badge set-wifi">📡</span>Wi-Fi</div>
+            <span class="set-subvalue">Velar X1-Quantum-7G ›</span>
+          </div>
+          <div class="setting-row">
+            <div class="set-icon-label"><span class="set-badge set-bt">ᛒ</span>Bluetooth</div>
+            <span class="set-subvalue">AirPods Pro 3 ›</span>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <label>Papel de Parede Lumina OS X</label>
+          <div class="wallpaper-selector">
+            <button type="button" class="wp-btn active" data-wp="spatial" title="Espacial 27" style="background: radial-gradient(circle at 50% 20%, #1e0836, #020108);" aria-label="Espacial 27"></button>
+            <button type="button" class="wp-btn" data-wp="neon" title="Cyber Neon" style="background: radial-gradient(ellipse, #00ff88, #05101a);" aria-label="Cyber Neon"></button>
+            <button type="button" class="wp-btn" data-wp="sunset" title="Sunset Gold" style="background: linear-gradient(135deg, #3a1c71, #d76d77, #ffaf7b);" aria-label="Sunset Gold"></button>
+            <button type="button" class="wp-btn" data-wp="titanium" title="Titanium Dark" style="background: linear-gradient(135deg, #1c1c1e, #3a3a3c);" aria-label="Titanium Dark"></button>
+            <button type="button" class="wp-btn" data-wp="aurora" title="Aurora Velar X1" style="background: linear-gradient(135deg, #0f2027, #2c5364, #00c6ff);" aria-label="Aurora Velar X1"></button>
+            <button type="button" class="wp-btn" data-wp="cosmic" title="Cosmic Vision" style="background: radial-gradient(ellipse at 30% 20%, #2b1055, #7597de, #000);" aria-label="Cosmic Vision"></button>
+            <button type="button" class="wp-btn" data-wp="glacier" title="Glacier Blue" style="background: linear-gradient(160deg, #a1c4fd, #c2e9fb, #667eea);" aria-label="Glacier Blue"></button>
+            <button type="button" class="wp-btn" data-wp="bloom" title="Bloom Pink" style="background: radial-gradient(circle at 70% 30%, #ff9a9e, #fecfef, #f6d365);" aria-label="Bloom Pink"></button>
+            <button type="button" class="wp-btn" data-wp="photo" id="btnWpPhoto" title="Foto personalizada" style="background: linear-gradient(135deg, #1c1c1e, #3a3a3c);" aria-label="Foto personalizada"></button>
+          </div>
+          <div style="margin-top:8px;">
+            <label for="inputWpUpload" class="loc-btn loc-btn-sec" style="display:block;text-align:center;box-sizing:border-box;">Carregar imagem local</label>
+            <input type="file" id="inputWpUpload" accept="image/*" hidden>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <label>Código de acesso</label>
+          <input type="password" inputmode="numeric" id="pinAtual" class="loc-input" placeholder="Código atual" maxlength="6" style="display:none">
+          <input type="password" inputmode="numeric" id="pinNovo" class="loc-input" placeholder="Novo código (4 a 6 números)" maxlength="6" aria-label="Novo código (4 a 6 números)">
+          <div class="loc-coords">
+            <button type="button" id="btnPinSalvar" class="loc-btn">Salvar código</button>
+            <button type="button" id="btnPinRemover" class="loc-btn loc-btn-sec">Remover</button>
+          </div>
+          <small id="pinStatus" class="loc-status" role="status"></small>
+        </div>
+
+        <div class="settings-section">
+          <div class="setting-row">
+            <div class="set-icon-label"><span class="set-badge set-dark">Aa</span>Fonte mais fina</div>
+            <input type="checkbox" id="checkFonteFina">
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <label>Tamanho da Fonte</label>
+          <div class="set-fonte-row">
+            <button type="button" class="fonte-btn active" data-fonte-tam="normal">Normal</button>
+            <button type="button" class="fonte-btn" data-fonte-tam="grande">Grande</button>
+          </div>
+          <small class="loc-status">Dois tamanhos aplicáveis via tokens CSS. Lembrado em 'Lumina OS X:tamanhoFonte'.</small>
+        </div>
+
+        <div class="settings-section">
+          <div class="setting-row">
+            <div class="set-icon-label"><span class="set-badge set-dark">🌙</span>Aparência Escura</div>
+            <input type="checkbox" id="checkDarkMode" checked>
+          </div>
+          <div class="setting-row">
+            <div class="set-icon-label"><span class="set-badge set-island">🏝️</span>Dynamic Island Fluida</div>
+            <input type="checkbox" id="checkDynamicIsland" checked>
+          </div>
+          <div class="setting-row">
+            <div class="set-icon-label"><span class="set-badge set-sound">🔊</span>Sons Táteis (Haptics)</div>
+            <input type="checkbox" id="checkSounds" checked>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="setting-row">
+            <div class="set-icon-label"><span class="set-badge set-battery">🔋</span>Saúde da Bateria</div>
+            <span class="set-subvalue-green">100% Máxima ›</span>
+          </div>
+          <div class="setting-row">
+            <div class="set-icon-label"><span class="set-badge set-storage">💾</span>Armazenamento</div>
+            <span class="set-subvalue">128 GB de 1 TB ›</span>
+          </div>
+          <div class="storage-bar">
+            <span class="st-apps" style="width: 25%;"></span>
+            <span class="st-photos" style="width: 15%;"></span>
+            <span class="st-system" style="width: 12%;"></span>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="setting-row">
+            <div class="set-icon-label"><span class="set-badge set-gear">⚙️</span>Atualização de Software</div>
+            <span class="set-subvalue">7.0.0 ›</span>
+          </div>
+          <div class="update-badge-status">
+            <span>✓</span> iPhone 17 Pro Max atualizado com arquitetura modular v2.0.
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="setting-row">
+            <div class="set-icon-label"><span class="set-badge set-dark">🌐</span>Sites em janela de app</div>
+            <input type="checkbox" id="checkJanelaChrome">
+          </div>
+          <small class="loc-status">Abre os sites do navegador numa janela popup (390 × 844) quando instalado como extensão.</small>
+        </div>
+
+        <div class="settings-section">
+          <label>Apps ocultos</label>
+          <div id="ocultosLista"></div>
+          <small id="ocultosVazio" class="loc-status">Nenhum app oculto.</small>
+          <button type="button" id="btnRestaurarOcultos" class="loc-btn">Restaurar todos</button>
+        </div>
+
+        <div class="settings-section" id="pilhaSection">
+          <label>Pilha inteligente</label>
+          <p class="loc-status">Um widget extra que troca de assunto conforme a hora: Tempo de manhã, Agenda à tarde, Saúde no fim do dia e Música à noite.</p>
+          <label class="loc-status"><input type="checkbox" id="chkPilhaInteligente"> Mostrar a pilha na tela inicial</label>
+        </div>
+
+        <div class="settings-section" id="locSection">
+          <label>Localização do Tempo</label>
+          <p class="loc-status">Cidade e coordenadas usadas no clima. Você também pode buscar uma cidade dentro do app Tempo.</p>
+          <input type="text" class="loc-input" id="locCidade" placeholder="Cidade" aria-label="Cidade" autocomplete="off">
+          <div class="loc-coords">
+            <input type="number" class="loc-input" id="locLat" step="0.0001" min="-90" max="90" placeholder="Latitude" aria-label="Latitude">
+            <input type="number" class="loc-input" id="locLon" step="0.0001" min="-180" max="180" placeholder="Longitude" aria-label="Longitude">
+          </div>
+        </div>
+
+        <div class="settings-section" id="v6BackupSection">
+          <label>Backup e restauração</label>
+          <p class="loc-status">Exporte seus dados e preferências para um arquivo JSON. O código de acesso não é incluído. A restauração mescla os dados do backup sem apagar chaves que não estejam nele e ignora dados em formato inesperado.</p>
+          <div class="loc-coords">
+            <button type="button" class="loc-btn" id="v6ExportBackup">Exportar backup</button>
+            <button type="button" class="loc-btn loc-btn-sec" id="v6ImportBackup">Importar backup</button>
+          </div>
+          <input type="file" id="v6BackupFile" accept="application/json,.json" hidden>
+          <small class="loc-status" id="v6BackupStatus" role="status" aria-live="polite">Backup local disponível.</small>
+        </div>
+
+        <div class="settings-section">
+          <label>Dados de exemplo</label>
+                    <button type="button" id="btnResetLayout" class="loc-btn loc-btn-sec" style="margin-bottom:8px;">Resetar layout</button>
+          <button type="button" id="btnResetDados" class="loc-btn loc-btn-sec">Restaurar dados de exemplo</button>
+          <small class="loc-status">Apaga notas, pastas, alarmes, conversas, histórico e apps instalados. Mantém ajustes, papel de parede, código e localização.</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-window" id="appAppstore">
+      <header class="app-header">
+        <span class="app-title">App Store</span>
+        <button type="button" class="btn-close-app" data-close-app>✕</button>
+      </header>
+      <div class="appstore-body">
+        <div class="as-featured-card">
+          <small>EM DESTAQUE</small>
+          <h3>Velar X1 Vision Studio</h3>
+          <p>Criação espacial 3D em tempo real</p>
+        </div>
+        <div class="as-section-title">Aplicativos Populares</div>
+        <div class="as-list">
+          <div class="as-row">
+            <div class="as-icon icon-app-wa">💬</div>
+            <div class="as-meta"><strong>WhatsApp Messenger</strong><small>Mensagens e chamadas</small></div>
+            <button type="button" class="btn-as-get" data-install="WhatsApp">OBTER</button>
+          </div>
+          <div class="as-row">
+            <div class="as-icon icon-app-ig">📸</div>
+            <div class="as-meta"><strong>Instagram</strong><small>Fotos, vídeos e reels</small></div>
+            <button type="button" class="btn-as-get" data-install="Instagram">OBTER</button>
+          </div>
+          <div class="as-row">
+            <div class="as-icon icon-app-sp">🎧</div>
+            <div class="as-meta"><strong>Spotify</strong><small>Músicas e podcasts</small></div>
+            <button type="button" class="btn-as-get" data-install="Spotify">OBTER</button>
+          </div>
+          <div class="as-row">
+            <div class="as-icon icon-app-yt">▶️</div>
+            <div class="as-meta"><strong>YouTube</strong><small>Vídeos e transmissões</small></div>
+            <button type="button" class="btn-as-get" data-install="YouTube">OBTER</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+        <div class="app-window" id="appCalendar">
+      <header class="app-header">
+        <span class="app-title">Calendário & Lembretes</span>
+        <button type="button" class="btn-close-app" data-close-app>✕</button>
+      </header>
+      <div class="cal-body">
+        <div class="cal-header-nav">
+          <button type="button" class="cal-nav-btn" id="calPrevMes" aria-label="Mês anterior">‹</button>
+          <strong id="calMesLabel">Novembro 2026</strong>
+          <button type="button" class="cal-nav-btn" id="calNextMes" aria-label="Próximo mês">›</button>
+        </div>
+        <div class="cal-weekdays">
+          <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
+        </div>
+        <div class="cal-dias-grid" id="calDiasGrid"></div>
+
+        <div class="cal-section">
+          <div class="cal-section-head">
+            <strong id="calDiaSelecionadoLabel">Eventos</strong>
+          </div>
+          <form class="cal-form" id="formCalEvento">
+            <input type="text" id="calEventoTitulo" placeholder="Novo evento..." autocomplete="off">
+            <input type="time" id="calEventoHora" value="10:00" aria-label="Horário do evento">
+            <button type="submit">+</button>
+          </form>
+          <div class="cal-lista" id="calEventosLista"></div>
+        </div>
+
+        <div class="cal-section">
+          <div class="cal-section-head">
+            <strong>Lembretes</strong>
+            <span id="lembretesCount">0 pendentes</span>
+          </div>
+          <form class="cal-form" id="formLembrete">
+            <input type="text" id="inputLembrete" placeholder="Adicionar lembrete..." autocomplete="off">
+            <button type="submit">+</button>
+          </form>
+          <div class="cal-lista" id="lembretesLista"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-window" id="appClock">
+      <header class="app-header">
+        <span class="app-title">Relógio</span>
+        <button type="button" class="btn-close-app" data-close-app>✕</button>
+      </header>
+      <div class="clock-tabs" role="tablist">
+        <button type="button" class="clock-tab active" data-clock-tab="alarme">Alarme</button>
+        <button type="button" class="clock-tab" data-clock-tab="timer">Temporizador</button>
+        <button type="button" class="clock-tab" data-clock-tab="crono">Cronômetro</button>
+      </div>
+
+      <div class="clock-body" id="clockPaneAlarme">
+        <div class="alarm-add">
+          <input type="time" id="alarmeHora" value="07:00" aria-label="Horário do alarme">
+          <button type="button" id="btnAlarmeAdd">Adicionar</button>
+        </div>
+        <div class="alarm-list" id="alarmeLista"></div>
+      </div>
+
+      <div class="clock-body" id="clockPaneTimer" hidden>
+        <div class="timer-inputs">
+          <input type="number" id="timerMin" min="0" max="99" value="5" aria-label="Minutos">
+          <span>min</span>
+          <input type="number" id="timerSeg" min="0" max="59" value="0" aria-label="Segundos">
+          <span>s</span>
+        </div>
+        <div class="timer-display" id="timerDisplay">05:00</div>
+        <div class="stopwatch-controls">
+          <button type="button" class="btn-sw btn-sw-lap" id="btnTimerReset">Zerar</button>
+          <button type="button" class="btn-sw btn-sw-start" id="btnTimerStart">Iniciar</button>
+        </div>
+      </div>
+
+      <div class="clock-body" id="clockPaneCrono" hidden>
+        <div class="stopwatch-display" id="stopwatchDisplay">00:00.00</div>
+        <div class="stopwatch-controls">
+          <button type="button" class="btn-sw btn-sw-lap" id="btnSwLap">Volta</button>
+          <button type="button" class="btn-sw btn-sw-start" id="btnSwStart">Iniciar</button>
+        </div>
+        <div class="stopwatch-laps" id="stopwatchLaps"></div>
+      </div>
+    </div>
+
+    <div class="app-window" id="appWhatsapp">
+      <header class="app-header">
+        <span class="app-title">WhatsApp</span>
+        <button type="button" class="btn-close-app" data-close-app>✕</button>
+      </header>
+      <div class="app-body">
+        <div class="wa-search" style="padding:8px 12px;">
+          <input type="text" id="waSearch" placeholder="Buscar conversas..." style="width:100%;padding:6px 10px;border-radius:8px;border:none;background:rgba(255,255,255,.1);color:#fff;">
+        </div>
+        <div class="wa-tabs" id="waTabs">
+          <button type="button" class="wa-tab active" data-wa-tab="conversas">Conversas</button>
+          <button type="button" class="wa-tab" data-wa-tab="estados">Estados</button>
+        </div>
+        <div class="wa-pane" id="waPaneConversas"><div class="wa-list" id="waLista"></div></div>
+        <div class="wa-pane" id="waPaneEstados" hidden>
+          <div class="wa-estados-titulo">Atualizações recentes</div>
+          <div class="wa-estados-lista" id="waEstadosLista"></div>
+        </div>
+        <div class="wa-chat" id="waChat" hidden>
+          <div class="wa-chat-head">
+            <button type="button" class="wa-back" id="waVoltar">‹</button>
+            <span id="waChatNome"></span>
+            <small class="wa-digitando" id="waDigitando" hidden>digitando…</small>
+          </div>
+          <div class="wa-msgs" id="waMsgs"></div>
+          <div class="wa-respondendo" id="waRespondendo" hidden>
+            <span id="waRespondendoTexto"></span>
+            <button type="button" id="waRespondendoX" aria-label="Cancelar resposta">×</button>
+          </div>
+          <form class="wa-input" id="waForm">
+            <input type="text" id="waInput" placeholder="Mensagem" autocomplete="off">
+            <button type="submit">➤</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-window" id="appChrome">
+      <header class="app-header">
+        <span class="app-title">Chrome</span>
+        <button type="button" class="btn-close-app" data-close-app>✕</button>
+      </header>
+      <div class="app-body">
+        <form class="chrome-bar" id="chromeForm">
+          <input type="text" id="chromeUrl" placeholder="Pesquisar ou digitar endereço" autocomplete="off">
+          <button type="submit">Ir</button>
+        </form>
+        <div class="chrome-home">
+          <h4>Favoritos</h4>
+          <div class="chrome-fav-grid" id="chromeFavs"></div>
+          <h4>Recentes</h4>
+          <div class="chrome-hist" id="chromeHist"></div>
+        </div>
+        <p class="chrome-note">Os sites abrem em uma nova aba ou janela popup.</p>
+      </div>
+    </div>
+
+    <div class="app-window" id="appInstagram">
+      <header class="app-header">
+        <span class="app-title">Instagram</span>
+        <button type="button" class="btn-close-app" data-close-app>✕</button>
+      </header>
+      <div class="app-body ig-body">
+        <div class="ig-stories" id="igStories"></div>
+        <div class="ig-feed" id="igFeed"></div>
+      </div>
+    </div>
+
+    <div class="story-viewer" id="storyViewer" hidden>
+      <div class="story-bars" id="storyBars"></div>
+      <div class="story-head">
+        <span id="storyNome"></span>
+        <button type="button" class="btn-close-app" id="storyFechar">✕</button>
+      </div>
+      <div class="story-body" id="storyBody"></div>
+      <button type="button" class="story-zone esq" id="storyEsq" aria-label="Anterior"></button>
+      <button type="button" class="story-zone dir" id="storyDir" aria-label="Próximo"></button>
+    </div>
+
+    <button type="button" class="btn-open-switcher" id="btnOpenSwitcher" title="Apps recentes" aria-label="Apps recentes">❐</button>
+    <div class="home-bar-container" id="homeBar" title="Duplo clique: Reachability">
+      <div class="home-bar"></div>
+    </div>
+
+        <div class="standby-screen" id="standbyScreen" hidden>
+      <button type="button" class="standby-exit-btn" id="btnStandbyExit">Sair do StandBy</button>
+      <div class="standby-clock" id="standbyClock">09:41</div>
+      <div class="standby-date" id="standbyDate">domingo, 22 de novembro</div>
+      <div class="standby-cards-row">
+        <div class="standby-widget">
+          <span id="standbyWeatherIcon">☀️</span>
+          <div><strong id="standbyWeatherTemp">--°</strong><small id="standbyWeatherCity">São Paulo</small></div>
+        </div>
+        <div class="standby-widget">
+          <span>📅</span>
+          <div><strong id="standbyNextEvent">Agenda do Dia</strong><small id="standbyRemindersCount">Lembretes</small></div>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <div class="siri-glow" id="siriGlow"></div>
+    <div class="icones-ocultos" id="iconesOcultos" hidden></div>
+
+    <div class="app-switcher" id="appSwitcher" hidden>
+      <div class="switcher-header">
+        <span>Apps Recentes</span>
+        <button type="button" class="btn-switcher-close" id="btnSwitcherClose">✕</button>
+      </div>
+      <div class="switcher-cards" id="switcherCards"></div>
+    </div>
+  </div>
+
+  <script src="core.js"></script>
+  <script src="modulos/desbloqueio.js"></script>
+  <script src="modulos/notificacoes.js"></script>
+  <script src="modulos/widgets.js"></script>
+  <script src="modulos/pastas.js"></script>
+  <script src="modulos/whatsapp-instagram.js"></script>
+  <script src="modulos/multitarefa.js"></script>
+  <script src="modulos/lancador.js"></script>
+  <script src="modulos/aparencia.js"></script>
+  <script src="modulos/central.js"></script>
+  <script src="modulos/temas.js"></script>
+  <script src="apps/arquivos.js"></script>
+  <script src="apps/atalhos.js"></script>
+  <script src="apps/calculadora.js"></script>
+  <script src="apps/calendario.js"></script>
+  <script src="apps/carteira.js"></script>
+  <script src="apps/fotos.js"></script>
+  <script src="apps/gravador.js"></script>
+  <script src="apps/imessage.js"></script>
+  <script src="apps/mapas.js"></script>
+  <script src="apps/musica.js"></script>
+  <script src="apps/navegador.js"></script>
+  <script src="apps/notas.js"></script>
+  <script src="apps/saude.js"></script>
+  <script src="apps/telefone.js"></script>
+  <script src="apps/siri.js"></script>
+  <script src="apps/tempo.js"></script>
+  <script src="modulos/v6.js"></script>
+  <script src="modulos/camera.js"></script>
+  <script src="modulos/live-activities.js"></script>
+  <script src="modulos/migracoes.js"></script>
+    <script src="os.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+{
+  "version": 2,
+  "kind": "message-transfer",
+  "transferId": "fe295da4-01cb-4c2b-9205-db5475c3745c",
+  "messageId": "fe295da4-01cb-4c2b-9205-db5475c3745c",
+  "sender": {
+    "kind": "user"
+  },
+  "recipientAgentIds": [
+    "agent-2282ae0b-8c09-4017-a584-9227c94ad538"
+  ],
+  "createdAt": "2026-11-23T13:49:12.976Z",
+  "attachments": [
+    {
+      "id": "7cfff303-d24d-4142-bdf5-f03322afc715",
+      "name": "background.js",
+      "relativePath": "background.js",
+      "size": 212,
+      "kind": "file",
+      "mimeType": "text/plain",
+      "previewKind": "text",
+      "sha256": "a0ddb59a280b1343c46b4d3105b51e9e4a8e94707ba62bbd21af83241b8ee44b"
+    },
+    {
+      "id": "307938d9-a306-4b0e-abe7-7a2677a84be2",
+      "name": "os.css",
+      "relativePath": "os.css",
+      "size": 51821,
+      "kind": "file",
+      "mimeType": "text/plain",
+      "previewKind": "text",
+      "sha256": "337e278b1cea1a39e02a3d880f9003757b081fab6c3a785a0335db2f9b3daa18"
+    },
+    {
+      "id": "5beeed10-f329-48aa-a948-144db5f93223",
+      "name": "icon48.png",
+      "relativePath": "icon48.png",
+      "size": 814,
+      "kind": "image",
+      "mimeType": "image/png",
+      "previewKind": "image",
+      "sha256": "b7bbeafaa91a4ec1c4563f86317df0a7a00617204ed102c56006c9f1303daaf2"
+    },
+    {
+      "id": "0de21b6f-6de8-4771-9f71-1b2251f50a81",
+      "name": "icon16.png",
+      "relativePath": "icon16.png",
+      "size": 296,
+      "kind": "image",
+      "mimeType": "image/png",
+      "previewKind": "image",
+      "sha256": "e36bada8ad9578cde7e2cf9ab1b7f9dea8e38caffbced28d3d2bcc21771a8839"
+    },
+    {
+      "id": "c20e7a8f-0c69-475f-b956-7904b4ea0b8b",
+      "name": "icon128.png",
+      "relativePath": "icon128.png",
+      "size": 2430,
+      "kind": "image",
+      "mimeType": "image/png",
+      "previewKind": "image",
+      "sha256": "b1b722272b2f85e1e1dbefb8776359012a055ad1df29fbfc5cb02777ceba51a1"
+    },
+    {
+      "id": "c6cc35bc-cfb7-4d81-9472-d66d791f1478",
+      "name": "os.html",
+      "relativePath": "os.html",
+      "size": 40848,
+      "kind": "file",
+      "mimeType": "text/html",
+      "previewKind": "text",
+      "sha256": "399a74c486aef4b7749cf608fdd0a9e15e879c210669fa50f8a6f5066f280bf5"
+    },
+    {
+      "id": "802679a8-c88f-432d-8cac-67259449f1ef",
+      "name": "manifest.json",
+      "relativePath": "manifest.json",
+      "size": 701,
+      "kind": "file",
+      "mimeType": "application/json",
+      "previewKind": "text",
+      "sha256": "7766b8461c8259e78e3e14913cb1965d2ea80f37ca8aee2169fb37434e5a58bb"
+    },
+    {
+      "id": "29f8aedf-431c-4669-bdb0-58faedb62a36",
+      "name": "os.js",
+      "relativePath": "os.js",
+      "size": 54919,
+      "kind": "file",
+      "mimeType": "text/plain",
+      "previewKind": "text",
+      "sha256": "47051d46f34f1f1ae0d89506b1736af5756f58f5bb337f618c89db3faaa36001"
+    }
+  ]
+}

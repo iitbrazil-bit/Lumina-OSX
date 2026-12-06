@@ -1,0 +1,125 @@
+/* =========================================================
+   TEMAS DE CORES — LUMINA OS X (versão corrigida)
+   Aplicados por data-theme no #device. Sem data-theme = Clássico.
+   ========================================================= */
+
+.iphone-frame[data-theme="light"] {
+  --surface-bg: #f2f2f7;
+  --surface-card: rgba(255, 255, 255, 0.85);
+  --surface-elevated: rgba(242, 242, 247, 0.95);
+  --border-subtle: rgba(0, 0, 0, 0.08);
+  --text-main: #111111;
+  --text-secondary: #6e6e73;
+  --sys-blue: #007aff;
+}
+
+.iphone-frame[data-theme="oled"] {
+  --surface-bg: #000000;
+  --surface-card: rgba(14, 14, 16, 0.92);
+  --surface-elevated: rgba(24, 24, 28, 0.96);
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --text-main: #ffffff;
+  --text-secondary: #8e8e93;
+  --sys-blue: #32ade6;
+}
+
+.iphone-frame[data-theme="ocean"] {
+  --surface-bg: #071926;
+  --surface-card: rgba(12, 38, 56, 0.82);
+  --surface-elevated: rgba(18, 54, 78, 0.90);
+  --border-subtle: rgba(56, 189, 248, 0.18);
+  --text-main: #f0f9ff;
+  --text-secondary: #93c5fd;
+  --sys-blue: #007aff;
+}
+
+.iphone-frame[data-theme="sunset"] {
+  --surface-bg: #1c100b;
+  --surface-card: rgba(44, 24, 16, 0.82);
+  --surface-elevated: rgba(62, 34, 22, 0.90);
+  --border-subtle: rgba(255, 149, 0, 0.22);
+  --text-main: #fff7ed;
+  --text-secondary: #fdba74;
+  --sys-blue: #ff9500;
+}
+
+.iphone-frame[data-theme="emerald"] {
+  --surface-bg: #071a12;
+  --surface-card: rgba(13, 40, 28, 0.82);
+  --surface-elevated: rgba(20, 56, 40, 0.90);
+  --border-subtle: rgba(52, 199, 89, 0.20);
+  --text-main: #ecfdf5;
+  --text-secondary: #86efac;
+  --sys-blue: #34c759;
+}
+
+/* Seletor de temas em Ajustes > Aparência */
+.theme-presets-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.theme-preset-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.theme-preset-btn.active {
+  border: 2px solid var(--sys-blue, #007aff);
+}
+
+.theme-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* Itens removidos da interface: Atalhos, Arquivos e botão Remover do código de acesso */
+[data-app="shortcuts"],
+[data-app="files"] {
+  display: none !important;
+}
+
+#btnPinRemover {
+  display: none !important;
+}
+
+/* Janelas dos apps com fundo claro no tema Clássico (padrão).
+   Os outros temas mantêm as próprias cores. As variáveis de texto
+   são redefinidas aqui para que o conteúdo continue legível. */
+.iphone-frame:not([data-theme]) .app-window {
+  background: #f2f2f7;
+  --surface-bg: #f2f2f7;
+  --surface-card: rgba(255, 255, 255, 0.92);
+  --surface-elevated: rgba(255, 255, 255, 0.98);
+  --border-subtle: rgba(0, 0, 0, 0.10);
+  --text-main: #111111;
+  --text-secondary: #6e6e73;
+}
+
+/* O texto das janelas dos apps segue --text-main do tema ativo. Sem isto ele herdava o branco do
+   <body> e ficava ilegível sobre o fundo claro (títulos, chips e balões que usam "color: inherit"). */
+.iphone-frame .app-window {
+  color: var(--text-main);
+}
+/* Texto sobre imagem ou viewfinder continua claro em qualquer tema. */
+.iphone-frame .photo-overlay,
+.iphone-frame .photo-overlay *,
+.iphone-frame #cameraViewfinder,
+.iphone-frame #cameraViewfinder * {
+  color: #fff;
+}
