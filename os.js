@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Etapa 1 de modularização: módulos em modulos/ (carregados antes deste arquivo)
   const LM = window.LuminaOSModulos;
-  const { desbloquear, pinSeguro, gerarPinSeguro } = LM.desbloqueio;
+  const { desbloquear, bloquear, pinSeguro, gerarPinSeguro } = LM.desbloqueio;
   const { applyBrightness, applyTheme, ilhaTemporaria, renderRadios } = LM.central;
   const { waResetar, renderInstagram, fecharVisualizador } = LM.redesSociais;
   const { iniciarCamera, pararCamera } = LM.camera;
@@ -18,9 +18,10 @@ document.addEventListener('DOMContentLoaded', () => {
     pararCronometro: () => { if (swInterval) { clearInterval(swInterval); swInterval = null; } },
   });
   const { abrirApp, fecharTodosApps } = LM.lancador;
-  LM.multitarefa.init({ abrirApp, getAppWindows: () => appWindows });
+  LM.multitarefa.init({ abrirApp, fecharTodosApps, getAppWindows: () => appWindows });
   LM.aparencia.init({ ilhaTemporaria });
-  const { aplicarOpacidadeAjustes, aplicarPapelExtra, aplicarPresetVisual } = LM.aparencia;
+  LM.temasDinamicos?.iniciar?.();
+  const { aplicarOpacidadeAjustes, aplicarPapelExtra, aplicarPresetVisual, aplicarTamanhoFonte } = LM.aparencia;
   const ctxModulos = {
     abrirApp, desbloquear, ilhaTemporaria,
     // edição dos widgets da tela inicial (modulos/widgets.js) usa o modo de edição dos ícones
@@ -31,7 +32,10 @@ document.addEventListener('DOMContentLoaded', () => {
   LM.notificacoes.init(ctxModulos);
   LM.widgets.init(ctxModulos);
   LM.v6?.init({ abrirApp, applyBrightness, renderRadios });
+  LM.sync?.init?.();
   LM.pastas.init(ctxModulos);
+  LM.continuidade?.init({ abrirApp });
+  LM.devmode?.init({ abrirApp, fecharTodosApps, getAppWindows: () => appWindows });
   const { renderLockNotifications, renderNotificacoesLock } = LM.notificacoes;
   const { atualizarWidgetsHomeV50 } = LM.widgets;
   const { renderPastasNaHome } = LM.pastas;
@@ -99,6 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
     shortcuts: $('appShortcuts'),
     maps: $('appMaps'),
     files: $('appFiles'),
+    continuidade: $('appContinuidade'),
   };
 
   function atualizarNotificacaoLock(app, titulo, texto, hora = 'Agora') {
@@ -161,7 +166,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let reachabilityAtivo = false;
   homeBar.addEventListener('click', () => {
     if (!$('appSwitcher').hidden) { $('appSwitcher').hidden = true; return; }
-    fecharTodosApps({ animar: true });
+    fecharTodosApps();
     controlCenter.classList.remove('active');
     som('click');
   });
@@ -171,13 +176,6 @@ document.addEventListener('DOMContentLoaded', () => {
     som('click');
   });
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      fecharTodosApps({ animar: true });
-      controlCenter.classList.remove('active');
-      $('appSwitcher').hidden = true;
-    }
-  });
 
   const homeViewport = $('homeViewport');
   let swipeInicioX = null;
@@ -194,7 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   device.addEventListener('click', (e) => {
-    if (e.target.closest('[data-close-app]')) { fecharTodosApps({ animar: true }); som('click'); return; }
+    if (e.target.closest('[data-close-app]')) { fecharTodosApps(); som('click'); return; }
     const alvo = e.target.closest('[data-app], [data-open-app]');
     if (alvo && device.contains(alvo) && !device.classList.contains('modo-edicao')) {
       abrirApp(alvo.dataset.app || alvo.dataset.openApp);
@@ -303,7 +301,7 @@ document.addEventListener('DOMContentLoaded', () => {
     swInterval = setManagedInterval(() => {
       swDecorrido = Date.now() - swInicio;
       if ($('stopwatchDisplay')) $('stopwatchDisplay').textContent = formatarCronometro(swDecorrido);
-    }, 30);
+    }, 50, { somenteVisivel: true });
   }
   $('btnSwStart')?.addEventListener('click', () => {
     som('click');
@@ -386,13 +384,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const WP = {
     spatial: 'wp-spatial', neon: 'wp-neon', sunset: 'wp-sunset', titanium: 'wp-titanium',
     aurora: 'wp-aurora', cosmic: 'wp-cosmic', glacier: 'wp-glacier', bloom: 'wp-bloom', photo: 'wp-photo',
+    dawn: 'wp-gradient-dawn', midnight: 'wp-gradient-midnight', meadow: 'wp-gradient-soft-green',
+    ember: 'wp-ember', lagoon: 'wp-lagoon', dunas: 'wp-dunas', oceano: 'wp-oceano', cyber: 'wp-cyber',
   };
   function aplicarPapel(key) {
     const k = WP[key] ? key : 'spatial';
     wallpaper.className = `wallpaper ${WP[k]}`;
     wallpaper.style.backgroundImage = '';
     device.classList.remove('wp-foto');
-    if (k === 'photo' && state.customWallpaperDataUrl) {
+    if (k === 'photo' && /^data:image\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=]+$/i.test(String(state.customWallpaperDataUrl || ''))) {
+      // só data URL de imagem válido entra em url(...) — bloqueia quebra de CSS vindo do storage (CSS-01)
       wallpaper.style.backgroundImage = `url("${state.customWallpaperDataUrl}")`;
       device.classList.add('wp-foto');
     }
@@ -414,13 +415,20 @@ document.addEventListener('DOMContentLoaded', () => {
     cv.width = Math.max(1, Math.round(bmp.width * escala));
     cv.height = Math.max(1, Math.round(bmp.height * escala));
     cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height);
-    if (bmp.close) bmp.close();
     let qualidade = 0.85;
     let url = cv.toDataURL('image/jpeg', qualidade);
-    while (url.length > 1500000 && qualidade > 0.45) {
-      qualidade -= 0.1;
+    while (url.length > 1500000 && (qualidade > 0.45 || cv.width > 1 || cv.height > 1)) {
+      if (qualidade > 0.45) {
+        qualidade -= 0.1;
+      } else {
+        cv.width = Math.max(1, Math.round(cv.width * 0.75));
+        cv.height = Math.max(1, Math.round(cv.height * 0.75));
+        cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height);
+        qualidade = 0.8;
+      }
       url = cv.toDataURL('image/jpeg', qualidade);
     }
+    if (bmp.close) bmp.close();
     return url;
   }
   $('inputWpUpload')?.addEventListener('change', async (e) => {
@@ -435,7 +443,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ilhaTemporaria('⚠️', 'Papel de parede', 'Não coube no armazenamento');
         return;
       }
-      persist('wallpaper', 'photo');
+      if (!(await persist('wallpaper', 'photo'))) return;
       aplicarPapel('photo');
       som('click');
     } catch (erro) {
@@ -448,24 +456,175 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function mostrarPagina(i) {
     homePages.classList.toggle('pagina-2', i === 1);
+    homePages.dataset.page = String(i); // motion: atenua a página fora de foco
     $$('.page-dots .dot').forEach((d, idx) => d.classList.toggle('active', idx === i));
   }
   $$('.page-dots .dot').forEach((d) => d.addEventListener('click', () => { mostrarPagina(+d.dataset.page); som('click'); }));
 
   const setSecoes = $$('#appSettings .settings-section');
-  const setAtalhos = $('setAtalhos');
-  setSecoes.forEach((sec) => {
-    const nome = sec.querySelector('label')?.textContent.trim() || sec.querySelector('.set-icon-label')?.textContent.trim();
-    if (!nome || !setAtalhos) return;
-    const chip = document.createElement('button');
-    chip.type = 'button'; chip.className = 'set-chip'; chip.textContent = nome;
-    chip.addEventListener('click', () => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }));
-    setAtalhos.appendChild(chip);
+  const setCabecalhos = $$('#appSettings .set-block-header');
+
+  // Atalhos (chips) das seções de Ajustes: pulam direto para a seção escolhida.
+  // Reconstruídos ao abrir Ajustes porque módulos injetam seções depois (temas, presets...).
+  function montarAtalhosAjustes() {
+    const alvo = $('setAtalhos');
+    if (!alvo) return;
+    alvo.textContent = '';
+    $$('#appSettings .settings-section').forEach((sec) => {
+      const nome = sec.querySelector('label')?.textContent.trim() || sec.querySelector('.set-icon-label')?.textContent.trim();
+      if (!nome) return;
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'set-chip';
+      chip.textContent = nome;
+      chip.addEventListener('click', () => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+      alvo.appendChild(chip);
+    });
+  }
+  // Etapa 2: cabeçalho de bloco some quando nenhuma seção dele sobrevive à busca.
+  const atualizarCabecalhos = () => setCabecalhos.forEach((cab) => {
+    let visivel = false;
+    for (let n = cab.nextElementSibling; n && !n.classList.contains('set-block-header'); n = n.nextElementSibling) {
+      if (n.classList.contains('settings-section') && !n.hidden) { visivel = true; break; }
+    }
+    cab.hidden = !visivel;
   });
   $('setBusca')?.addEventListener('input', (e) => {
     const q = e.target.value.trim().toLowerCase();
     setSecoes.forEach((sec) => { sec.hidden = !!q && !sec.textContent.toLowerCase().includes(q); });
+    atualizarCabecalhos();
   });
+
+  // v7.0.0: Seção "Organizar" — mostra a estrutura atual da tela inicial em Ajustes
+  const NOMES_WG_ORG = { weather: 'Tempo', agenda: 'Agenda', music: 'Música', saude: 'Saúde', pilha: 'Pilha', sistema: 'Sistema' };
+  function nomeDoItem(el) {
+    return (el.getAttribute('aria-label') || el.querySelector('.app-label')?.textContent
+      || el.getAttribute('title') || el.dataset.app || '').trim();
+  }
+  function renderizarOrganizar() {
+    const alvo = $('setOrganizar');
+    if (!alvo) return;
+    const ocultosApps = new Set(getAppsOcultos());
+    const paginas = [
+      { titulo: 'Página 1', sel: '#appsGrid .app-item[data-app]' },
+      { titulo: 'Página 2', sel: '#appsGrid2 .app-item[data-app]' },
+    ];
+    const dock = $$('#dockContainer .dock-item[data-app]');
+    const widgets = $$('.home-widgets > .card-widget[data-widget]');
+    const wgOcultos = new Set(Array.isArray(state.widgetsOcultos) ? state.widgetsOcultos : []);
+
+    const grupos = paginas.map((p) => {
+      const itens = $$(p.sel);
+      return {
+        titulo: `${p.titulo} (${itens.length})`,
+        itens: itens.map((el) => ({ nome: nomeDoItem(el), oculto: ocultosApps.has(el.dataset.app) })),
+      };
+    });
+    grupos.push({ titulo: `Dock (${dock.length})`, itens: dock.map((el) => ({ nome: nomeDoItem(el), oculto: false })) });
+    grupos.push({
+      titulo: `Widgets ativos (${widgets.filter((c) => !wgOcultos.has(c.dataset.widget)).length})`,
+      itens: widgets.filter((c) => !wgOcultos.has(c.dataset.widget))
+        .map((c) => ({ nome: NOMES_WG_ORG[c.dataset.widget] || c.dataset.widget, oculto: false })),
+    });
+    const apagados = [
+      ...[...ocultosApps].map((k) => k),
+      ...[...wgOcultos].map((k) => `wg:${k}`),
+    ];
+    grupos.push({
+      titulo: `Apagados (${apagados.length})`,
+      itens: apagados.map((k) => ({
+        nome: k.startsWith('wg:') ? (NOMES_WG_ORG[k.slice(3)] || k.slice(3)) : k,
+        oculto: true,
+      })),
+    });
+
+    alvo.textContent = '';
+    const resumo = document.createElement('p');
+    resumo.className = 'org-resumo';
+    const totalVisiveis = grupos.slice(0, 5).reduce((n, g) => n + g.itens.filter((i) => !i.oculto).length, 0);
+    resumo.textContent = `${totalVisiveis} itens na tela inicial · ${apagados.length} apagados · organize arrastando os ícones (modo edição).`;
+    alvo.appendChild(resumo);
+
+    grupos.forEach((g) => {
+      const bloco = document.createElement('div');
+      bloco.className = 'org-grupo';
+      const tit = document.createElement('strong');
+      tit.textContent = g.titulo;
+      const linha = document.createElement('div');
+      linha.className = 'org-itens';
+      if (!g.itens.length) {
+        const vazio = document.createElement('span');
+        vazio.className = 'org-vazio';
+        vazio.textContent = 'vazio';
+        linha.appendChild(vazio);
+      }
+      g.itens.forEach((it) => {
+        const chip = document.createElement('span');
+        chip.className = 'org-chip';
+        chip.textContent = it.nome;
+        if (it.oculto) chip.style.opacity = '0.5';
+        linha.appendChild(chip);
+      });
+      bloco.append(tit, linha);
+      alvo.appendChild(bloco);
+    });
+  }
+  window.LuminaOS.on('app:opened', ({ key }) => { if (key === 'settings') renderizarOrganizar(); });
+  // v7.0.0 (UI Designer + Motion): indicador de app aberto no Dock + motion do Dock
+  function marcarDockAberto(key) {
+    $$('#dockContainer .dock-item[data-app]').forEach((el) => el.classList.toggle('aberto', el.dataset.app === key));
+  }
+  window.LuminaOS.on('app:opened', ({ key }) => marcarDockAberto(key));
+  device.addEventListener('click', (e) => {
+    if (e.target.closest('[data-close-app]')) $$('#dockContainer .dock-item.aberto').forEach((el) => el.classList.remove('aberto'));
+  }, true);
+  const dockEl = $('dockContainer');
+  if (dockEl) {
+    // favoritos: itens fixos do Dock
+    $$('#dockContainer .dock-item[data-app]').forEach((el) => el.classList.add('is-favorite'));
+    // pressão/toque
+    dockEl.addEventListener('pointerdown', (e) => {
+      const item = e.target.closest('.dock-item[data-app]');
+      if (item) item.classList.add('is-pressed');
+    }, { passive: true });
+    const soltarPressao = () => $$('#dockContainer .dock-item.is-pressed').forEach((el) => el.classList.remove('is-pressed'));
+    dockEl.addEventListener('pointerup', soltarPressao, { passive: true });
+    dockEl.addEventListener('pointerleave', soltarPressao, { passive: true });
+    dockEl.addEventListener('pointercancel', soltarPressao, { passive: true });
+    // bounce ao abrir pelo Dock
+    dockEl.addEventListener('click', (e) => {
+      const item = e.target.closest('.dock-item[data-app]');
+      if (!item || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      item.classList.remove('dock-bounce');
+      void item.offsetWidth;
+      item.classList.add('dock-bounce');
+      setTimeout(() => item.classList.remove('dock-bounce'), 560);
+    });
+  }
+  window.LuminaOS.on('state:changed', ({ key }) => {
+    if (['appsOcultos', 'widgetsOcultos', 'ordemApps', 'ordemWidgets', 'installed', 'dockApps'].includes(key)
+      && $('setOrganizar')) renderizarOrganizar();
+  });
+
+  // Etapa 2: "Código de acesso" virou linha de navegação + subpágina (iOS: Face ID e Código).
+  function atualizarValorPin() {
+    const valor = $('setPinValor');
+    if (valor) valor.textContent = pinSeguro.hash ? 'Definido ›' : 'Desligado ›';
+  }
+  function alternarSubpaginaPin() {
+    const linha = $('setPinLinha');
+    const sub = $('pinSubpage');
+    if (!linha || !sub) return;
+    const abrir = sub.hidden;
+    sub.hidden = !abrir;
+    linha.setAttribute('aria-expanded', String(abrir));
+    if (abrir) $('pinNovo')?.focus();
+  }
+  $('setPinLinha')?.addEventListener('click', () => { som('click'); alternarSubpaginaPin(); });
+  $('setPinLinha')?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); som('click'); alternarSubpaginaPin(); }
+  });
+  atualizarValorPin();
 
   $('btnPinSalvar')?.addEventListener('click', async () => {
     const pin = ($('pinNovo')?.value || '').trim();
@@ -476,6 +635,7 @@ document.addEventListener('DOMContentLoaded', () => {
       Object.assign(pinSeguro, seguro);
       $('pinNovo').value = '';
       $('pinStatus').textContent = 'Código salvo com proteção criptográfica.';
+      atualizarValorPin();
     } catch (erro) {
       $('pinStatus').textContent = 'Não foi possível salvar o código com segurança.';
       console.error('[Lumina OS X] Falha ao gerar/salvar PIN:', erro);
@@ -485,10 +645,11 @@ document.addEventListener('DOMContentLoaded', () => {
     pinSeguro.hash = ''; pinSeguro.salt = ''; pinSeguro.tamanho = 0;
     storage.remove('codigoSeguro').catch((erro) => console.error('[Lumina OS X] Falha ao remover PIN', erro));
     $('pinStatus').textContent = 'Código removido.';
+    atualizarValorPin();
   });
 
   $('btnResetDados')?.addEventListener('click', async () => {
-    const chaves = ['notas', 'pastas', 'nota', 'alarmes', 'calcHistorico', 'chromeHist', 'waMensagens', 'waNaoLidas', 'igCurtidas', 'igComentarios', 'installed', 'ordemApps', 'ocultos', 'dockApps'];
+    const chaves = ['notas', 'pastas', 'nota', 'alarmes', 'calcHistorico', 'chromeHist', 'waMensagens', 'waNaoLidas', 'igCurtidas', 'igComentarios', 'installed', 'ordemApps', 'ocultos', 'dockApps', 'continuidade'];
     const obj = {};
     chaves.forEach((k) => { obj[k] = JSON.parse(JSON.stringify(DEFAULTS[k])); });
     PERSISTIDAS_EXTRAS.forEach((k) => { obj[k] = []; });
@@ -521,14 +682,18 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const pinDados = await storage.get(['codigoSeguro']);
       const pin = pinDados.codigoSeguro;
-      if (pin && typeof pin.hash === 'string' && typeof pin.salt === 'string' && Number.isInteger(pin.tamanho) && pin.tamanho >= 4 && pin.tamanho <= 6) Object.assign(pinSeguro, { ...pin, iteracoes: Number.isInteger(pin.iteracoes) ? pin.iteracoes : 150000 });
+      if (pin && typeof pin.hash === 'string' && typeof pin.salt === 'string' && Number.isInteger(pin.tamanho) && pin.tamanho >= 4 && pin.tamanho <= 6) {
+        // piso do KDF: valor baixo vindo do storage (bug/migração/tampering) rebaixaria o custo (PIN-03)
+        const iteracoes = Number.isInteger(pin.iteracoes) && pin.iteracoes >= 150000 ? pin.iteracoes : 150000;
+        Object.assign(pinSeguro, { ...pin, iteracoes });
+      }
     } catch (erro) { console.error('[Lumina OS X] Não foi possível carregar o PIN salvo.', erro); }
+    atualizarValorPin();
 
     aplicarPapel(state.wallpaper);
     applyTheme();
     LM.temas.aplicar(state.colorTheme);
     LM.widgets.aplicarWidgets(); // ordem e widgets apagados salvos
-    LM.aparencia.aplicarTamanhoFonte(state.tamanhoFonte);
     if ($('chkPilhaInteligente')) $('chkPilhaInteligente').checked = !!state.pilhaInteligente;
     LM.widgets.atualizarPilha();
     aplicarOpacidadeAjustes(state.opacidadeAjustes ?? 0.34, false); // tema já aplicado: o vidro acerta a cor
@@ -557,6 +722,12 @@ document.addEventListener('DOMContentLoaded', () => {
     window.LuminaOSApps.musica?.aplicarEstado?.();
     window.LuminaOSApps.navegador?.render?.();
     await window.LuminaOSApps.tempo?.iniciar?.();
+    // Melhorias 41-44: normaliza continuidade após o boot (espelhamento salvo não reativa overlay)
+    LM.continuidade?.normalizarBoot?.();
+    // Melhoria 49: reaplica o tema dinâmico com as preferências já carregadas
+    LM.temasDinamicos?.aplicarTemaDinamico?.();
+    // Sincronização: carrega os timestamps das preferências depois do boot
+    LM.sync?.garantirTempos?.();
   }
 
   carregarTudo().catch((e) => console.error('[Lumina OS X] Falha ao iniciar:', e));
@@ -665,7 +836,16 @@ document.addEventListener('DOMContentLoaded', () => {
     estadoGrade.modoJiggle = !!ativo;
     const homeEl = $('homeScreen');
     const btnOk = $('btnEdicaoConcluir');
-    if (homeEl) homeEl.classList.toggle('jiggle-mode', estadoGrade.modoJiggle);
+    if (homeEl) {
+      homeEl.classList.toggle('jiggle-mode', estadoGrade.modoJiggle);
+      // motion: pop de entrada/saída do modo edição (transitório, 180ms)
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        homeEl.classList.remove('jiggle-entering', 'jiggle-leaving');
+        void homeEl.offsetWidth;
+        homeEl.classList.add(estadoGrade.modoJiggle ? 'jiggle-entering' : 'jiggle-leaving');
+        setTimeout(() => homeEl.classList.remove('jiggle-entering', 'jiggle-leaving'), 200);
+      }
+    }
     if (btnOk) btnOk.hidden = !estadoGrade.modoJiggle;
     $$('#appsGrid .app-item, #appsGrid2 .app-item').forEach((el) => {
       el.setAttribute('draggable', estadoGrade.modoJiggle ? 'true' : 'false');
@@ -900,6 +1080,8 @@ document.addEventListener('DOMContentLoaded', () => {
     persist('pagina1Apps', null);
     persist('pagina2Apps', null);
     persist('ordemApps', []);
+    persist('appsOcultos', []);
+    aplicarOcultosNaGrade();
     const g1 = $('appsGrid');
     const g2 = $('appsGrid2');
     if (g1 && g2) {
@@ -1054,29 +1236,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Atalhos de teclado: Esc fecha app/jiggle; Ctrl+K / Cmd+K abre Central de Controle + Spotlight
+  // Atalhos de teclado: Ctrl+K / Cmd+K abre Central de Controle + Spotlight
   document.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
       $('controlCenter')?.classList.add('active');
       setTimeout(() => $('spotlightInput')?.focus(), 60);
       som('click');
-      return;
-    }
-
-    if (e.key === 'Escape') {
-      if (estadoGrade.modoJiggle) {
-        ativarModoJiggle(false);
-        salvarLayoutPaginas();
-        som('click');
-        return;
-      }
-      const aberta = document.querySelector('.app-window.open, .app-window.active');
-      if (aberta) {
-        aberta.classList.remove('open');
-        fecharTodosApps({ animar: true }); // com a animação de fechar
-        som('click');
-      }
     }
   });
 
@@ -1107,10 +1273,8 @@ document.addEventListener('DOMContentLoaded', () => {
   $('hwBtnPower')?.addEventListener('click', () => {
     som('click');
     if (state.unlocked) {
-      // bloquear de verdade: fecha os apps, sai da edição e volta à tela de bloqueio (dá para desbloquear de novo)
-      fecharTodosApps();
-      ativarModoJiggle(false);
-      LM.desbloqueio.bloquear();
+      bloquear();
+      document.querySelectorAll('.app-window.open, .app-window.active').forEach((w) => w.classList.remove('open', 'active'));
       renderLockNotifications();
     } else if ($('standbyScreen')) {
       $('standbyScreen').hidden = !$('standbyScreen').hidden;
@@ -1291,11 +1455,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
 
-  $('btnResetLayout')?.addEventListener('click', () => {
-    persist('appsOcultos', []);
-    aplicarOcultosNaGrade();
-  }, true);
-
   setTimeout(() => {
     prepararBotoesRemoverJiggle();
     aplicarOcultosNaGrade();
@@ -1320,7 +1479,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function montarFuncoesAjustesV42() {
     const win = $('appSettings');
     if (!win || $('v42SettingsTools')) return;
-    const alvo = win.querySelector('.settings-body, .app-body, div') || win;
+    const alvo = $('setCentralAncora') || win.querySelector('.settings-body, .app-body, div') || win;
 
     const tools = document.createElement('div');
     tools.id = 'v42SettingsTools';
@@ -1354,9 +1513,8 @@ document.addEventListener('DOMContentLoaded', () => {
     btnResetVisual.textContent = '↺ Padrão Visual';
     btnResetVisual.addEventListener('click', () => {
       som('click');
-      aplicarPresetVisual('padrao', false);
-      aplicarPapelExtra('padrao', false);
-      aplicarOpacidadeAjustes(0.34, true);
+      // ↺ Padrão Visual: só reseta o preset visual. Não toca em papel de parede nem opacidade do vidro (checklist UX).
+      aplicarPresetVisual('padrao', true);
     });
 
     const btnOpenShortcuts = document.createElement('button');
@@ -1370,7 +1528,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     actions.append(btnResetVisual, btnOpenShortcuts);
     tools.append(opRow, actions);
-    alvo.prepend(tools);
+    alvo.append(tools);
 
     aplicarOpacidadeAjustes(state.opacidadeAjustes ?? 0.34, false);
   }
@@ -1381,11 +1539,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (key === 'settings') {
       montarFuncoesAjustesV42();
       aplicarOpacidadeAjustes(state.opacidadeAjustes ?? 0.34, false);
+      montarAtalhosAjustes();
+      setTimeout(montarAtalhosAjustes, 500); // inclui seções injetadas pelos módulos
     }
   });
 
   setTimeout(() => {
     montarFuncoesAjustesV42();
+    montarAtalhosAjustes();
   }, 450);
 
 
@@ -1401,10 +1562,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const perfil = perfis[modo];
       if (perfil) {
         if (perfil.preset && typeof aplicarPresetVisual === 'function') {
-          aplicarPresetVisual(perfil.preset, false);
+          aplicarPresetVisual(perfil.preset, true); // a11y: avisa (ilha) que o Foco trocou o preset
         }
         if (perfil.wallpaper && typeof aplicarPapelExtra === 'function') {
-          aplicarPapelExtra(perfil.wallpaper, false);
+          aplicarPapelExtra(perfil.wallpaper, true);
         }
       }
       atualizarWidgetsHomeV50();
@@ -1422,7 +1583,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Atalhos de teclado globais
   document.addEventListener('keydown', (e) => {
-    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName || '')) return;
     if (e.key === 'Escape') {
       if ($('v52FolderModal') && !$('v52FolderModal').hidden) {
         $('v52FolderModal').hidden = true;
@@ -1432,8 +1592,20 @@ document.addEventListener('DOMContentLoaded', () => {
         $('v50SwitcherOverlay').hidden = true;
         return;
       }
-      fecharTodosApps({ animar: true });
-    } else if (state.unlocked && e.key === 'ArrowRight') {
+      if (estadoGrade.modoJiggle) {
+        ativarModoJiggle(false);
+        salvarLayoutPaginas();
+        som('click');
+        return;
+      }
+      fecharTodosApps();
+      controlCenter?.classList.remove('active');
+      if ($('appSwitcher')) $('appSwitcher').hidden = true;
+      document.querySelectorAll('.app-window.open, .app-window.active').forEach((w) => w.classList.remove('open', 'active'));
+      return;
+    }
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName || '')) return;
+    if (state.unlocked && e.key === 'ArrowRight') {
       irParaPaginaHome(1);
     } else if (state.unlocked && e.key === 'ArrowLeft') {
       irParaPaginaHome(0);
@@ -1444,5 +1616,14 @@ document.addEventListener('DOMContentLoaded', () => {
     renderPastasNaHome();
     renderNotificacoesLock();
   }, 550);
+
+  // Tamanho da fonte: aplica o salvo (persistido em 'Lumina OS X:tamanhoFonte') e conecta os botões de Ajustes
+  aplicarTamanhoFonte(state.tamanhoFonte ?? 'normal', false);
+  $$('.fonte-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      som('click');
+      aplicarTamanhoFonte(btn.dataset.fonteTam, true);
+    });
+  });
 
 });

@@ -1,7 +1,7 @@
 # Lumina OS X — estrutura do projeto
 
 Extensão Chrome que simula um sistema operacional de celular dentro de uma aba.
-Versão 6.0.0 — backup/restauração JSON, assistente local por comandos e evolução da base 5.5.0.
+Versão 7.0.0 — backup/restauração JSON, assistente local por comandos e evolução da base 5.5.0.
 
 ## Estrutura
 
@@ -65,9 +65,7 @@ Como o `os.js` roda por último, ele pode usar qualquer módulo já carregado.
 - **Widgets da tela inicial:** Tempo, Agenda, Música, Saúde (passos, copos de água e botão +1) e Sistema (Foco e versão). A previsão de 5 dias do Tempo vem do Open-Meteo.
 - **Testes de navegador:** `python3 tests/run_tests.py` passa por inteiro (106 verificações). Para bloquear o build por eles, rode `python3 tools/build.py --e2e`.
 - **Controles do aparelho:** botões laterais (Silencioso, volume +/−, bloquear/StandBy) usam o estado real; tocar na Ilha Dinâmica abre o painel com música, Timer, Gravador, Carteira e o Foco atual; o botão ❐ (canto inferior esquerdo) mostra os apps recentes; Ctrl+K abre a Central de Controle; a tela de bloqueio lista eventos e lembretes; Ajustes tem a localização do Tempo.
-- **Carteira e Mapas:** na primeira abertura ganham exemplos (3 itens na Carteira e 3 locais de São Paulo nos Mapas); apagados, não voltam. Mapas tem "Abrir no OpenStreetMap" (coordenadas reais nos exemplos; nos locais criados por você a busca é pelo nome, sem coordenadas inventadas).
-- **Design (liquid glass):** tokens de vidro, 3 presets novos (Escuro, Contraste Máximo, Leve), tamanho da fonte de Ajustes (Normal/Grande), app que encolhe ao fechar (220 ms) e tela de bloqueio que sobe ao desbloquear. Respeita `prefers-reduced-motion`.
-- **Widgets editáveis:** no modo de edição (botão direito em um widget) dá para mover (arrastar ou tocar em dois), apagar (−), mudar o tamanho (⤢: pequeno, médio, grande; no grande a Agenda lista os 3 próximos eventos o Tempo, 3 dias de previsão; a Saúde, barras de passos e água; a Música, as 2 próximas faixas). O widget de Música tem ⏮ ⏯ ⏭ direto na tela inicial e restaurar. A **Pilha inteligente** (Ajustes) é um widget extra que troca de assunto por horário: Tempo 5h–11h, Agenda 11h–17h, Saúde 17h–21h e Música à noite; os pontinhos trocam na hora.
+- **Widgets editáveis:** no modo de edição (botão direito em um widget) dá para mover (arrastar ou tocar em dois), apagar (−), mudar o tamanho (⤢: pequeno, médio, grande; no grande a Agenda lista os 3 próximos eventos o Tempo, 3 dias de previsão; a Saúde, barras de passos e água; a Música, as 2 próximas faixas) e restaurar. A **Pilha inteligente** (Ajustes) é um widget extra que troca de assunto por horário: Tempo 5h–11h, Agenda 11h–17h, Saúde 17h–21h e Música à noite; os pontinhos trocam na hora.
 - **Modo de edição da tela inicial:** abre com botão direito (ou toque longo) em um ícone; arraste ou toque em dois ícones para mover; o botão − oculta o ícone e "Restaurar apagados" o traz de volta; Esc ou Concluir sai.
 - **Ainda não feito:** migrar para ES Modules (exige servir os testes por HTTP, pois módulos não carregam de `file://`) e tipos por JSDoc (`// @ts-check`).
 - **Ícones** `icon16.png`, `icon48.png` e `icon128.png` referenciados no `manifest.json`. Sem eles, o Chrome avisa ao carregar a extensão.
@@ -78,8 +76,8 @@ Como o `os.js` roda por último, ele pode usar qualquer módulo já carregado.
 ```
 npm install                       # uma vez: instala o ESLint
 npm test                          # unitários + checagens estáticas
-python3 tools/build.py 6.0.0      # sintaxe, testes, ESLint e zip
-python3 tools/build.py 6.0.0 --e2e   # inclui os testes de navegador (Playwright)
+python tools/build.py 7.0.0      # sintaxe, testes, ESLint e zip
+python tools/build.py 7.0.0 --e2e   # inclui os testes de navegador (Playwright)
 ```
 
 O build só gera o zip se a sintaxe, as checagens estáticas, os testes e o ESLint passarem. Sem `npm install`, ele usa uma checagem simples por regex no lugar do ESLint.

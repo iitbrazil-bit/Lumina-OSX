@@ -5,9 +5,9 @@
   "description": "Simulador de iPhone como extensão do Chrome (Manifest V3).",
   "scripts": {
     "lint": "eslint .",
-    "test": "node tests/core.test.js && node tests/v6.test.js && node tests/migracoes.test.js && node tests/apps.test.js && node tests/live-activities.test.js && node tests/widgets.test.js && python3 tests/check_static.py",
-    "e2e": "python3 tests/run_tests.py",
-    "build": "python3 tools/build.py"
+    "test": "node tests/core.test.js && node tests/v6.test.js && node tests/migracoes.test.js && node tests/apps.test.js && node tests/live-activities.test.js && node tests/widgets.test.js && python tests/check_static.py",
+    "e2e": "python tests/run_tests.py",
+    "build": "python tools/build.py"
   },
   "devDependencies": {
     "eslint": "^9.39.5",

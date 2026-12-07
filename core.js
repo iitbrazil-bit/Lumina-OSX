@@ -159,12 +159,11 @@
   const DEFAULTS = {
     widgetsOcultos: [], // chaves dos widgets da tela inicial apagados (data-widget)
     ordemWidgets: [],   // ordem escolhida dos widgets; vazio = ordem padrão
+    tamanhosWidgets: {}, // tamanho por widget: 'm' (médio), 'g' (grande) ou 'xg' (extra-grande); ausente = pequeno
+    pilhaInteligente: false, // mostra o widget Pilha, que troca de assunto conforme a hora
     carteiraIniciada: false, // a Carteira recebe cartões de exemplo só na primeira abertura
     mapasIniciado: false,    // idem para os locais de exemplo dos Mapas
-    tamanhoFonte: 'normal', // fonte da janela de Ajustes: 'normal' ou 'grande'
     imessageConversa: [], // mensagens enviadas e recebidas no app iMessage (últimas 100)
-    tamanhosWidgets: {}, // tamanho por widget: 'm' (médio) ou 'g' (grande); ausente = pequeno
-    pilhaInteligente: false, // mostra o widget Pilha, que troca de assunto conforme a hora
     wallpaper: 'spatial',
     colorTheme: 'classic',
     customWallpaperDataUrl: '',
@@ -172,7 +171,9 @@
     modoFoco: 'Nenhum',
     opacidadeAjustes: 0.34,
     periodoWallpaper: 'off',
+    periodoTema: 'auto', // melhoria 49: tema dinâmico por período ('auto' | 'manha' | 'tarde' | 'noite')
     presetVisual: 'padrao',
+    tamanhoFonte: 'normal',
     saudeResumo: {},
     wallpaperDinamico: false,
     sounds: true,
@@ -216,6 +217,11 @@
       { id: 'lr-1', texto: 'Testar Modo Jiggle e reordenar ícones', concluido: false },
       { id: 'lr-2', texto: 'Revisar fotos salvas na galeria', concluido: false }
     ],
+    // Melhorias 41-44: continuidade simulada (AirDrop, Handoff, clipboard universal, espelhamento).
+    // null = módulo cria o estado base em garantirEstado(); valor salvo é carregado no boot.
+    continuidade: null,
+    // Sincronização: por preferência, instante (ms) da última mudança (conflito por timestamp).
+    'sync:tempos': {},
   };
 
   // Chaves gravadas pelos apps que não têm valor em DEFAULTS: precisam ser lidas no boot e zeradas no reset.

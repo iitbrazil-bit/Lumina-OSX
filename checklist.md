@@ -29,14 +29,14 @@ Referências: `os.html`, `os.js`, `core.js`, `modulos/desbloqueio.js`, `modulos/
 |---|---|---|
 | Aprovado | Erro de PIN: texto no aria-live + sacudida das bolhas (classe `.erro`) | `modulos/desbloqueio.js:135-139`; errar o PIN |
 | Aprovado | Trava progressiva com mensagem de espera visível e anunciada | `modulos/desbloqueio.js:111,133-138`; 5 tentativas erradas |
-| Pendente | **Erro só muda o texto**: `style.color` só é usado no verde do Face ID — "Código incorreto" fica com a mesma cor/ícone do estado normal | `modulos/desbloqueio.js:53,94,138`; comparar visual erro x normal |
-| Pendente | **Pills de preset sem `aria-pressed`**: os botões de tema têm (`temas.js:28-32`), os de preset visual só alternam classe `ativo` | `modulos/aparencia.js:170-172`; leitor nos pills "Vidro Vibrante" etc. |
+| Aplicado | Erro de PIN com cor própria (`#ff453a`) além do texto e anunciado por `aria-live` | `modulos/desbloqueio.js`; errar o PIN |
+| Aplicado | Pills de preset visual com `aria-pressed` (além da classe `ativo`) | `modulos/aparencia.js`; leitor nos pills "Vidro Vibrante" etc. |
 
 ## 4. Fluxo de troca de preset em Ajustes
 
 **Onde aparece**
-- Caixa "✨ Presets Visuais" + "🌌 Galeria de Papéis" (`#v41VisualBox`) é injetada no corpo de Ajustes ~400 ms após abrir (`modulos/aparencia.js:178-241,249`).
-- Grade "Temas de cores" (`#themePresetsGrid`) entra logo após a seção do papel de parede (`modulos/temas.js:42-75`).
+- "✨ Presets Visuais" vai para `#setPresetsAncora` e "🌌 Galeria de Papéis" para `#setGaleriaAncora` (dentro do cartão Papel de Parede/Tela e Brilho), injetados ~400 ms após abrir (`modulos/aparencia.js`). O "Wallpaper Dinâmico" vai para `#setWpDinAncora`.
+- Grade "Temas de cores" (`#themePresetsGrid`) entra em `#setTemasAncora`, dentro do cartão **Tela e Brilho** (`modulos/temas.js`); os Temas Dinâmicos (v49) vão para a mesma âncora.
 
 **Como persiste**
 - Preset visual: `persist('presetVisual')` grava no storage na hora (`modulos/aparencia.js:155`; `core.js:236-242`), é restaurado no boot (`os.js:503-506`) e reaplicado ao montar os controles (`modulos/aparencia.js:246`).

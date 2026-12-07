@@ -3,17 +3,23 @@
    ========================================================= */
 
 :root {
+  /* iOS 26 — cores oficiais da Apple (dark) */
   --surface-bg: #000000;
-  --surface-card: rgba(255, 255, 255, 0.12);
-  --surface-elevated: rgba(24, 24, 32, 0.94);
-  --border-subtle: rgba(255, 255, 255, 0.18);
+  --surface-card: rgba(28, 28, 30, 0.82);
+  --surface-elevated: rgba(44, 44, 46, 0.96);
+  --border-subtle: rgba(84, 84, 88, 0.60);
   --text-main: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.65);
-  --sys-blue: #007aff;
-  --sys-green: #34c759;
-  --sys-orange: #ff9500;
-  --sys-red: #ff3b30;
-  --sys-purple: #af52de;
+  --text-secondary: rgba(235, 235, 245, 0.60);
+  --sys-blue: #0a84ff;
+  --sys-green: #30d158;
+  --sys-orange: #ff9f0a;
+  --sys-red: #ff453a;
+  --sys-purple: #bf5af2;
+  --sys-pink: #ff375f;
+  --sys-teal: #64d2ff;
+  --sys-yellow: #ffd60a;
+  --sys-indigo: #5e5ce6;
+  --sys-gray: #8e8e93;
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI Variable", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
   --bg-spatial: radial-gradient(circle at 50% 20%, #1e0836 0%, #080312 60%, #020108 100%);
@@ -22,15 +28,30 @@
   --glass-stroke: rgba(255, 255, 255, 0.28);
   --glass-blur: blur(28px) saturate(180%);
   --glass-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+
+  /* Liquid Glass (direção CTO §1): material das janelas de app.
+     Porcentagem do --surface-bg que vira o vidro; o resto é transparente. */
+  --material-app-fill: 74%;
 }
 
 .iphone-frame.theme-light {
+  /* iOS 26 — cores oficiais da Apple (light) */
   --surface-bg: #f2f2f7;
-  --surface-card: rgba(255, 255, 255, 0.78);
-  --surface-elevated: rgba(255, 255, 255, 0.96);
-  --border-subtle: rgba(0, 0, 0, 0.12);
-  --text-main: #111111;
-  --text-secondary: rgba(17, 17, 17, 0.65);
+  --surface-card: rgba(255, 255, 255, 0.82);
+  --surface-elevated: #ffffff;
+  --border-subtle: rgba(60, 60, 67, 0.29);
+  --text-main: #000000;
+  --text-secondary: rgba(60, 60, 67, 0.60);
+  --sys-blue: #007aff;
+  --sys-green: #34c759;
+  --sys-orange: #ff9500;
+  --sys-red: #ff3b30;
+  --sys-purple: #af52de;
+  --sys-pink: #ff2d55;
+  --sys-teal: #30b0c7;
+  --sys-yellow: #ffcc00;
+  --sys-indigo: #5856d6;
+  --sys-gray: #8e8e93;
   --glass-fill: rgba(255, 255, 255, 0.55);
   --glass-stroke: rgba(255, 255, 255, 0.72);
   --glass-blur: blur(28px) saturate(180%);
@@ -108,9 +129,13 @@ html, body {
 .wp-photo { background-color: #020108; background-position: center; background-size: cover; background-repeat: no-repeat; animation: none; }
 
 /* --- Papéis de parede embutidos (apenas gradientes CSS, sem imagens) --- */
-.wp-gradient-dawn { background: radial-gradient(ellipse 100% 60% at 50% 30%, #ffeddd 0%, #fdbb2d 40%, #f2b422 50%, #d99a0a 60%, #b57e00 100%); }
-.wp-gradient-midnight { background: radial-gradient(ellipse 100% 60% at 50% 30%, #190a3d 0%, #2a0f60 30%, #3b168c 50%, #2d0a65 70%, #1e0a4f 100%); }
-.wp-gradient-soft-green { background: radial-gradient(ellipse 100% 60% at 50% 30%, #e4fda5 0%, #a8f56e 30%, #54d62c 50%, #36a913 70%, #1e8449 100%); }
+.wp-gradient-dawn { background: radial-gradient(ellipse 100% 60% at 50% 30%, #ffe9c4 0%, #fdbb2d 40%, #f2b422 50%, #d99a0a 60%, #b57e00 100%); background-size: 200% 200%; animation: wpShift 13s ease infinite; }
+.wp-gradient-midnight { background: radial-gradient(ellipse 100% 60% at 50% 30%, #190a3d 0%, #2a0f60 30%, #3b168c 50%, #2d0a65 70%, #1e0a4f 100%); background-size: 200% 200%; animation: wpShift 15s ease infinite; }
+.wp-gradient-soft-green { background: radial-gradient(ellipse 100% 60% at 50% 30%, #e4fda5 0%, #a8f56e 30%, #54d62c 50%, #36a913 70%, #1e8449 100%); background-size: 200% 200%; animation: wpShift 12s ease infinite; }
+
+/* v7.0.0: Novos papéis de parede (gradientes próprios, sem imagens) */
+.wallpaper.wp-ember { background: radial-gradient(ellipse at 50% 85%, rgba(255, 122, 24, 0.85) 0%, rgba(168, 54, 10, 0.75) 45%, #1a0a05 100%), linear-gradient(180deg, #120704 0%, #1a0a05 100%); background-size: 200% 200%; animation: wpShift 14s ease infinite; }
+.wallpaper.wp-lagoon { background: radial-gradient(circle at 30% 70%, rgba(67, 230, 252, 0.75) 0%, rgba(27, 127, 168, 0.7) 45%, #062a3a 100%), linear-gradient(160deg, #04222e 0%, #062a3a 60%, #02141c 100%); background-size: 200% 200%; animation: wpShift 11s ease infinite; }
 
 @keyframes wpShift {
   0% { background-position: 0% 50%; }
@@ -130,10 +155,10 @@ html, body {
 .status-icons.is-airplane::before { content: "✈️"; font-size: 12px; margin-right: 4px; }
 .signal-icon { font-size: 6.5px; letter-spacing: 0.6px; }
 .wifi-icon svg { width: 12px; height: 12px; }
-.battery-capsule { position: relative; width: 20px; height: 10px; border: 1.2px solid currentColor; border-radius: 3px; display: flex; align-items: center; padding: 1px; }
-.battery-capsule::after { content: ''; position: absolute; right: -2.5px; top: 2px; width: 1.5px; height: 3.5px; background: currentColor; border-radius: 0 1px 1px 0; }
+.battery-capsule { position: relative; width: 25px; height: 12px; border: 1px solid currentColor; border-radius: 3.5px; display: flex; align-items: center; padding: 1px; }
+.battery-capsule::after { content: ''; position: absolute; right: -3px; top: 3.5px; width: 1.5px; height: 4.5px; background: currentColor; border-radius: 0 1px 1px 0; }
 .battery-level { height: 100%; width: 100%; background: var(--sys-green); border-radius: 1px; }
-.battery-text { position: absolute; inset: 0; font-size: 6.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; color: #000; }
+.battery-text { position: absolute; inset: 0; font-size: 7.5px; line-height: 1; font-weight: 600; letter-spacing: -0.2px; display: flex; align-items: center; justify-content: center; color: #fff; }
 
 .dynamic-island { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); min-width: 84px; width: 84px; height: 22px; background: #000; color: #fff; border-radius: 14px; display: flex; align-items: center; justify-content: space-between; padding: 0 7px; z-index: 950; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.7); transition: width 0.42s cubic-bezier(0.32, 0.72, 0, 1), height 0.42s cubic-bezier(0.32, 0.72, 0, 1), border-radius 0.42s cubic-bezier(0.32, 0.72, 0, 1); }
 .island-collapsed { display: flex; align-items: center; width: 100%; justify-content: space-between; animation: islandFadeIn 0.18s ease; }
@@ -162,8 +187,20 @@ html, body {
 .screen { position: absolute; inset: 0; display: none; flex-direction: column; z-index: 10; padding: 38px 12px 14px; }
 .screen.active { display: flex; }
 
-.lock-screen { justify-content: space-between; align-items: center; padding-top: 44px; padding-bottom: 16px; touch-action: none; transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.32s cubic-bezier(0.32, 0.72, 0, 1); }
-.lock-screen.saindo { transform: translateY(-8%); opacity: 0; }
+.lock-screen { justify-content: space-between; align-items: center; padding-top: 44px; padding-bottom: 16px; touch-action: none; will-change: transform, opacity; transition: transform 0.38s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.32s cubic-bezier(0.32, 0.72, 0, 1); }
+.lock-screen.saindo { transform: translateY(-10%) scale(1.035); opacity: 0; }
+/* iOS 26: ao bloquear, a tela de bloqueio desce de cima com mola e o conteúdo assenta. */
+.lock-screen.entrando { animation: lockEnter 0.52s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes lockEnter {
+  0% { opacity: 0; transform: translateY(-14%) scale(1.045); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.lock-screen.entrando .lock-header { animation: lockContentEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both; }
+.lock-screen.entrando .lock-widgets { animation: lockContentEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both; }
+@keyframes lockContentEnter {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
 .lock-header { display: flex; flex-direction: column; align-items: center; transform: translateY(var(--drag, 0px)); opacity: calc(1 - var(--p, 0) * 0.6); }
 .lock-screen.soltar .lock-header, .lock-screen.soltar .lock-widgets { transition: transform 0.25s ease, opacity 0.25s ease; }
 .lock-screen.teclado-ativo .lock-actions, .lock-screen.teclado-ativo .lock-notification,
@@ -178,7 +215,7 @@ html, body {
 .lock-widget .widget-icon { font-size: 14px; }
 .lock-widget strong { display: block; font-size: 11.5px; font-weight: 600; }
 .lock-widget small { font-size: 9px; color: var(--text-secondary); }
-.lock-notification { width: 100%; background: var(--glass-fill); backdrop-filter: var(--glass-blur); border-radius: 16px; padding: 8px 12px; border: 1px solid var(--glass-stroke); box-shadow: var(--glass-sheen), 0 4px 15px rgba(0, 0, 0, 0.35); cursor: pointer; }
+.lock-notification { width: 100%; margin-top: 18px; background: var(--glass-fill); backdrop-filter: var(--glass-blur); border-radius: 16px; padding: 8px 12px; border: 1px solid var(--glass-stroke); box-shadow: var(--glass-sheen), 0 4px 15px rgba(0, 0, 0, 0.35); cursor: pointer; }
 .notif-header { display: flex; justify-content: space-between; font-size: 9px; color: var(--text-secondary); font-weight: 600; margin-bottom: 2px; }
 .notif-body strong { font-size: 12px; display: block; margin-bottom: 1px; }
 .notif-body p { font-size: 10.5px; color: var(--text-secondary); line-height: 1.25; }
@@ -199,11 +236,37 @@ html, body {
 .passcode-dot.cheia { background: #fff; }
 .passcode-grid { display: grid; grid-template-columns: repeat(3, 66px); gap: 14px 18px; }
 .passcode-key { width: 66px; height: 66px; border-radius: 50%; border: none; background: rgba(255, 255, 255, 0.18); color: #fff; font-size: 26px; cursor: pointer; }
+/* v7.0.0 (Front-end Sênior): foco visível no teclado do PIN */
+.passcode-key:focus-visible { outline: 3px solid var(--sys-blue); outline-offset: 2px; background: rgba(0, 122, 255, 0.35); }
+.passcode-cancel:focus-visible { outline: 3px solid #ff3b30; outline-offset: 2px; }
+.cc-btn-circle:focus-visible, .cc-small-btn:focus-visible { outline: 3px solid var(--sys-blue); outline-offset: 2px; background: rgba(0, 122, 255, 0.25); }
+.dial-btn:focus-visible { outline: 3px solid var(--sys-blue); outline-offset: 2px; }
+/* Tooltip acessível nos toggles do CC (hover/foco) */
+.cc-btn-circle[title] { position: relative; }
+.cc-btn-circle[title]::after {
+  content: attr(title);
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  color: var(--text-main);
+  background: var(--surface-elevated);
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.cc-btn-circle:hover::after,
+.cc-btn-circle:focus-visible::after { opacity: 1; }
 .passcode-cancel { background: none; border: none; color: #fff; font-size: 15px; cursor: pointer; opacity: 0.85; }
 @keyframes passcodeShake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
 
 .home-screen { padding-top: 42px; justify-content: space-between; }
-.home-widgets { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; grid-auto-flow: row dense; }
+.home-widgets { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; grid-auto-flow: row dense; }
 .home-widgets > .card-widget { position: relative; }
 .card-widget.widget-oculto { display: none !important; }
 .card-widget.w-size-m { grid-column: 1 / -1; }
@@ -212,19 +275,15 @@ html, body {
 .w-size-g .w-extra { display: block; }
 .widget-music-big .w-extra { width: 100%; }
 .card-widget.widget-music-big.w-size-g { flex-wrap: wrap; align-content: center; }
-.widget-music-big .m-meta { min-width: 0; flex: 1; }
-.widget-music-big .m-meta strong, .widget-music-big .m-meta small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.m-mini-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; }
-.w-mini-btn { width: 20px; height: 18px; padding: 0; border: none; border-radius: 9px; background: rgba(255, 255, 255, 0.85); color: #111; font-size: 9px; line-height: 1; cursor: pointer; }
-.w-mini-btn:active { transform: scale(0.92); }
-#formNovoAtalho #shortcutNovoNome { flex: 1 1 100%; } /* o nome ocupa a linha toda; foco, céu e + ficam na linha de baixo */
-.widget-music-big .m-meta strong { font-size: 10.5px; display: block; }
-.widget-music-big .m-meta small { font-size: 9px; color: var(--text-secondary); display: block; margin-bottom: 3px; }
 .w-barra-linha { font-size: 10.5px; margin-top: 3px; }
 .w-barra { height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.25); overflow: hidden; margin-top: 2px; }
 .w-barra i { display: block; height: 100%; border-radius: 3px; background: #34c759; }
 .w-extra div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0.9; }
 .card-widget.w-size-g { grid-column: 1 / -1; grid-row: span 2; height: 172px; }
+/* extra-grande: mesmo vão do grande, mais alto; conteúdo extra também aparece */
+.card-widget.w-size-xg { grid-column: 1 / -1; grid-row: span 2; height: 230px; }
+.card-widget.widget-music-big.w-size-xg { flex-wrap: wrap; align-content: center; }
+.w-size-xg .w-extra { display: block; }
 .card-widget.widget-pilha { grid-column: 1 / -1; height: auto; min-height: 58px; padding: 9px 12px; gap: 4px; cursor: pointer; background: linear-gradient(135deg, rgba(88, 86, 214, 0.32), rgba(10, 132, 255, 0.22)); }
 .widget-pilha .a-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; }
 .widget-pilha strong { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -249,6 +308,7 @@ html, body {
 .card-widget.widget-sistema { grid-column: 1 / -1; height: 34px; flex-direction: row; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 11px; font-weight: 700; cursor: pointer; }
 .widget-sistema strong { font-size: 10.5px; font-weight: 600; opacity: 0.85; }
 .forecast-vazia { font-size: 12px; opacity: 0.7; padding: 6px 0; }
+.forecast-offline { font-size: 11px; opacity: 0.75; padding: 6px 0 0; color: var(--sys-orange); }
 .card-widget { height: 82px; border-radius: 16px; background: var(--glass-fill); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-sheen); border: 1px solid var(--glass-stroke); padding: 10px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
 .card-widget:active { transform: scale(0.96); }
 .widget-weather-big .w-top { display: flex; justify-content: space-between; align-items: baseline; }
@@ -261,6 +321,9 @@ html, body {
 .widget-music-big .m-meta strong { font-size: 10.5px; display: block; }
 .widget-music-big .m-meta small { font-size: 9px; color: var(--text-secondary); display: block; margin-bottom: 3px; }
 .m-badge { font-size: 7px; font-weight: 800; background: rgba(52, 199, 89, 0.2); color: var(--sys-green); padding: 1.5px 4px; border-radius: 4px; }
+.m-mini-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; }
+.w-mini-btn { width: 20px; height: 18px; padding: 0; border: none; border-radius: 9px; background: rgba(255, 255, 255, 0.85); color: #111; font-size: 9px; line-height: 1; cursor: pointer; }
+.w-mini-btn:active { transform: scale(0.92); }
 
 .home-viewport { width: 100%; overflow: hidden; touch-action: pan-y; }
 .home-pages { display: flex; width: 100%; transition: transform 0.35s cubic-bezier(0.3, 0.7, 0.2, 1); }
@@ -307,6 +370,10 @@ html, body {
 .dock-container .app-item:hover .app-icon,
 .dock-container .app-item:focus-visible .app-icon { transform: scale(1.12) translateY(-4px); }
 .dock-item .app-icon { width: 42px; height: 42px; border-radius: 11px; }
+
+/* v7.0.0 (UI Designer): indicador de app aberto no Dock */
+.dock-container .app-item.aberto .app-icon { border: 2px solid var(--sys-green); box-shadow: 0 0 0 2px rgba(52, 199, 89, 0.4); }
+.dock-container .app-item { position: relative; }
 
 .edit-done { position: absolute; bottom: 96px; right: 16px; z-index: 30; border: none; border-radius: 999px; padding: 6px 16px; background: rgba(255, 255, 255, 0.22); color: #fff; font: 600 13px var(--font-sans); backdrop-filter: blur(14px); cursor: pointer; }
 .edit-done[hidden] { display: none; }
@@ -532,6 +599,18 @@ html, body {
 .settings-section { background: var(--surface-card); border-radius: 14px; padding: 10px; border: 1px solid var(--border-subtle); }
 .settings-section[hidden] { display: none; }
 .settings-section > label { font-size: 11px; font-weight: 600; display: block; margin-bottom: 6px; }
+/* Etapa 2: blocos do Ajustes fiéis à Apple (iOS 26) */
+.set-block-header { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-secondary); font-weight: 600; margin: 20px 4px 2px; }
+.set-block-header[hidden] { display: none; }
+.set-subhead { display: block; font-size: 11px; font-weight: 600; margin: 10px 0 6px; color: var(--text-secondary); }
+.set-injetado { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.set-injetado:empty { display: none; }
+.set-injetado > .set-subhead { margin-top: 0; }
+.set-nav-row { cursor: pointer; }
+.set-nav-row:focus-visible { outline: 2px solid var(--sys-blue); outline-offset: 2px; border-radius: 8px; }
+.set-lock { background: #ff2d55; }
+/* a11y: texto apenas para leitor de tela (bolhas do PIN, status de preset) */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .settings-profile-card { display: flex; align-items: center; gap: 10px; background: var(--surface-card); border-radius: 16px; padding: 10px 12px; border: 1px solid var(--border-subtle); }
 .profile-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #007aff, #5856d6); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; }
 .profile-info strong { display: block; font-size: 12px; }
@@ -540,6 +619,14 @@ html, body {
 .wallpaper-selector { display: flex; gap: 6px; flex-wrap: wrap; }
 .wp-btn { width: 30px; height: 30px; border-radius: 8px; border: 2px solid transparent; cursor: pointer; }
 .wp-btn.active { border-color: var(--sys-blue); transform: scale(1.08); }
+
+/* v7.0.0: Seção Organizar — estrutura atual da tela inicial em Ajustes */
+.set-organizar { display: flex; flex-direction: column; gap: 10px; }
+.org-grupo > strong { display: block; font-size: 11px; font-weight: 600; margin-bottom: 5px; color: var(--text-secondary); }
+.org-itens { display: flex; flex-wrap: wrap; gap: 4px; }
+.org-chip { font-size: 10px; line-height: 1; padding: 4px 8px; border-radius: 999px; background: var(--surface-card); border: 1px solid var(--border-subtle); }
+.org-vazio { font-size: 10px; color: var(--text-secondary); font-style: italic; }
+.org-resumo { margin: 0 0 2px; font-size: 10px; color: var(--text-secondary); }
 .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--border-subtle); font-size: 11.5px; }
 .setting-row:last-child { border-bottom: none; }
 .set-icon-label { display: flex; align-items: center; gap: 8px; font-weight: 500; }
@@ -2113,7 +2200,7 @@ html, body {
 @keyframes homeEnterReveal {
   0% {
     opacity: 0;
-    transform: scale(0.95) translateY(10px);
+    transform: scale(0.92) translateY(18px);
   }
   100% {
     opacity: 1;
@@ -2122,9 +2209,17 @@ html, body {
 }
 
 .home-screen.active {
-  animation: homeEnterReveal 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: homeEnterReveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
   padding-left: 10px;
   padding-right: 10px;
+}
+
+/* iOS 26: ao bloquear, a tela inicial recua e some antes da tela de bloqueio entrar. */
+.home-screen.saindo-bloqueio {
+  animation: homeLockAway 0.22s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+@keyframes homeLockAway {
+  to { opacity: 0; transform: scale(0.94) translateY(10px); }
 }
 
 .home-screen .home-widgets {
@@ -2309,15 +2404,15 @@ html, body {
 
 /* --- Preset: Escuro --- */
 .iphone-frame.preset-escuro {
-  --surface-bg: #0b0b10;
-  --surface-card: rgba(20, 20, 26, 0.94);
-  --surface-elevated: rgba(30, 30, 38, 0.96);
-  --border-subtle: rgba(255, 255, 255, 0.20);
+  --surface-bg: #000000;
+  --surface-card: rgba(28, 28, 30, 0.94);
+  --surface-elevated: rgba(44, 44, 46, 0.96);
+  --border-subtle: rgba(84, 84, 88, 0.60);
   --text-main: #ffffff;
-  --text-secondary: #a1a1aa;
-  --sys-blue: #32ade6;
+  --text-secondary: rgba(235, 235, 245, 0.60);
+  --sys-blue: #0a84ff;
 }
-.iphone-frame.preset-escuro .app-window { background: #0b0b10; color: #ffffff; }
+.iphone-frame.preset-escuro .app-window { background: #000000; color: #ffffff; }
 .iphone-frame.preset-escuro .app-label { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7); }
 
 /* --- Preset: Contraste Alto --- */
@@ -2341,12 +2436,478 @@ html, body {
 
 /* --- Preset: Leve --- */
 .iphone-frame.preset-leve {
-  --surface-bg: #f7f7f9;
-  --surface-card: rgba(255, 255, 255, 0.72);
-  --surface-elevated: rgba(247, 247, 249, 0.88);
-  --border-subtle: rgba(0, 0, 0, 0.10);
-  --text-main: #111111;
-  --text-secondary: #6e6e73;
+  --surface-bg: #f2f2f7;
+  --surface-card: rgba(255, 255, 255, 0.82);
+  --surface-elevated: #ffffff;
+  --border-subtle: rgba(60, 60, 67, 0.29);
+  --text-main: #000000;
+  --text-secondary: rgba(60, 60, 67, 0.60);
   --sys-blue: #007aff;
 }
-.iphone-frame.preset-leve .app-window { background: #f7f7f9; color: #111111; }
+.iphone-frame.preset-leve .app-window { background: #f2f2f7; color: #000000; }
+
+/* =========================================================
+   v7.0.0 — Motion Designer: Tela inicial + Dock (integrado)
+   Sem backdrop-filter; durações originais 380ms/220ms mantidas.
+   ========================================================= */
+:root {
+  --motion-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-spring-soft: cubic-bezier(0.32, 0.72, 0, 1);
+  --motion-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* 1) Abertura/fecho de apps (refino visual; durações preservadas) */
+.app-window {
+  transform-origin: 50% 82%;
+  will-change: transform, opacity;
+}
+@keyframes appOpen {
+  from { opacity: 0; transform: translateY(18px) scale(0.9); }
+  60% { opacity: 1; }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes appClose {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(10px) scale(0.94); }
+}
+
+/* 2) Troca de páginas */
+.home-pages { transition: transform 0.36s var(--motion-spring); will-change: transform; }
+.home-pages > .apps-grid {
+  transition: opacity 0.36s var(--motion-ease-out), transform 0.36s var(--motion-spring);
+}
+.home-pages[data-page="0"] > .apps-grid:nth-child(1),
+.home-pages[data-page="1"] > .apps-grid:nth-child(2) { opacity: 1; transform: scale(1); }
+.home-pages[data-page="0"] > .apps-grid:nth-child(2),
+.home-pages[data-page="1"] > .apps-grid:nth-child(1) { opacity: 0.72; transform: scale(0.985); }
+.page-dots .dot { transition: transform 0.22s var(--motion-spring-soft), background-color 0.22s ease; }
+.page-dots .dot.active { transform: scale(1.35); }
+.page-dots .dot:active { transform: scale(0.9); }
+
+/* 3) Modo edição: entrar/sair (classes transitórias da ponte JS) */
+.home-screen.jiggle-entering .apps-grid .app-item .app-icon { animation: jiggleEnter 0.18s var(--motion-spring-soft) both; }
+.home-screen.jiggle-leaving .apps-grid .app-item .app-icon { animation: jiggleLeave 0.18s var(--motion-spring-soft) both; }
+@keyframes jiggleEnter {
+  from { transform: scale(1); }
+  40% { transform: scale(1.06) rotate(-1deg); }
+  to { transform: scale(1) rotate(-1.6deg); }
+}
+@keyframes jiggleLeave {
+  from { transform: scale(1.02) rotate(1deg); }
+  to { transform: scale(1) rotate(0deg); }
+}
+.jiggle-remove-btn, .jiggle-restore-btn {
+  transition: transform 0.18s var(--motion-spring-soft), opacity 0.18s ease, background-color 0.18s ease;
+}
+
+/* 4) Dock: hover/toque, indicador de aberto, favoritos/recentes, bounce */
+.dock-container { transition: transform 0.24s var(--motion-spring-soft), box-shadow 0.24s ease; }
+.dock-container .app-item {
+  transition: transform 0.22s var(--motion-spring-soft), opacity 0.22s ease;
+  transform-origin: 50% 100%;
+}
+.dock-container .app-icon {
+  transition: transform 0.22s var(--motion-spring), filter 0.22s ease, box-shadow 0.22s ease;
+  will-change: transform;
+}
+.dock-container .app-item:hover .app-icon,
+.dock-container .app-item:focus-visible .app-icon {
+  transform: scale(1.16) translateY(-6px);
+  filter: saturate(1.06);
+}
+.dock-container .app-item:active .app-icon,
+.dock-container .app-item.is-pressed .app-icon { transform: scale(0.94) translateY(0); transition-duration: 0.12s; }
+
+/* Indicador de app aberto (classe .aberto já usada pela base) */
+.dock-container .app-item::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--sys-green);
+  transform: translateX(-50%) scale(0);
+  opacity: 0;
+  transition: transform 0.22s var(--motion-spring-soft), opacity 0.22s ease, width 0.22s var(--motion-spring-soft);
+}
+.dock-container .app-item.aberto::after { transform: translateX(-50%) scale(1); opacity: 0.95; }
+.dock-container .app-item.aberto.is-frontmost::after { width: 14px; border-radius: 3px; }
+.dock-container .app-item.is-favorite .app-icon {
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+.dock-container .app-item.is-recent:not(.is-favorite) .app-icon {
+  box-shadow: 0 0 0 2px rgba(120, 190, 255, 0.28), 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+.dock-container .app-item.dock-bounce .app-icon { animation: dockBounce 0.52s var(--motion-spring) both; }
+@keyframes dockBounce {
+  0% { transform: scale(1) translateY(0); }
+  28% { transform: scale(0.9) translateY(2px); }
+  55% { transform: scale(1.18) translateY(-10px); }
+  75% { transform: scale(0.98) translateY(-2px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+/* =========================================================
+   v7.0.0 (Full Stack): Melhorias 41-44 — Continuidade simulada
+   AirDrop, Handoff, Área de Transferência Universal e Espelhamento.
+   ========================================================= */
+.cont-body { padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+.cont-section { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 12px; }
+.cont-h { margin: 0 0 4px; font-size: 15px; color: var(--text-main, #fff); }
+.cont-p { margin: 0 0 10px; font-size: 12px; color: var(--text-secondary, rgba(255,255,255,.7)); line-height: 1.35; }
+.cont-label { display: block; font-size: 12px; color: var(--text-secondary, rgba(255,255,255,.75)); margin: 8px 0 4px; }
+.cont-input { width: 100%; box-sizing: border-box; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); background: rgba(0,0,0,.2); color: var(--text-main, #fff); padding: 9px 10px; font-size: 13px; }
+.cont-textarea { resize: vertical; min-height: 56px; font-family: inherit; }
+.cont-actions { margin-top: 10px; display: flex; gap: 8px; }
+.cont-actions-wrap { flex-wrap: wrap; }
+.cont-btn { border: 0; border-radius: 10px; padding: 9px 12px; font-size: 13px; font-weight: 600; background: var(--sys-blue); color: #fff; cursor: pointer; }
+.cont-btn-sec { background: rgba(255,255,255,.12); color: #fff; }
+.cont-btn:active { transform: scale(.98); }
+.cont-status { margin-top: 8px; font-size: 12px; color: var(--text-secondary, rgba(255,255,255,.75)); min-height: 16px; }
+.cont-status[data-tipo="erro"] { color: #ff8a80; }
+.cont-status[data-tipo="ok"] { color: #7ee081; }
+.cont-muted { margin-top: 8px; font-size: 11px; color: var(--text-secondary, rgba(255,255,255,.6)); }
+.cont-devices { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+.cont-device { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.04); color: #fff; cursor: pointer; }
+.cont-device.selected { border-color: rgba(10,132,255,.8); background: rgba(10,132,255,.16); }
+.cont-device-ic { font-size: 22px; width: 28px; text-align: center; }
+.cont-device-meta strong { display: block; font-size: 13px; color: #fff; }
+.cont-device-meta small { display: block; font-size: 11px; color: rgba(255,255,255,.65); margin-top: 2px; }
+.cont-progress { margin-top: 10px; height: 8px; border-radius: 999px; background: rgba(255,255,255,.1); overflow: hidden; }
+.cont-progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #0a84ff, #5ac8fa); transition: width .2s ease; }
+.cont-handoff-card { display: flex; gap: 10px; align-items: center; padding: 10px; border-radius: 12px; background: rgba(0,0,0,.18); border: 1px solid rgba(255,255,255,.08); }
+.cont-handoff-ic { font-size: 24px; }
+.cont-handoff-meta strong { display: block; font-size: 13px; color: #fff; }
+.cont-handoff-meta small { display: block; font-size: 11px; color: rgba(255,255,255,.68); margin-top: 2px; }
+.cont-texto-box[hidden] { display: none !important; }
+
+/* Espelhamento (clone local da tela; o #device real tem classe .iphone-frame 356x592) */
+.cont-mirror-overlay { position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,.88); display: flex; flex-direction: column; padding: 16px; box-sizing: border-box; }
+.cont-mirror-overlay[hidden] { display: none !important; }
+.cont-mirror-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #fff; font-size: 14px; margin-bottom: 12px; }
+.cont-mirror-stage { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
+.cont-mirror-frame { width: min(92vw, 300px); aspect-ratio: 356 / 592; background: #111; border-radius: 28px; padding: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.5); overflow: hidden; }
+.cont-mirror-canvas { width: 100%; height: 100%; overflow: hidden; border-radius: 20px; background: #000; pointer-events: none; }
+.cont-mirror-canvas > .iphone-frame { transform: scale(0.76); transform-origin: top left; margin: 0; border: none; box-shadow: none; }
+.cont-mirror-note { margin-top: 10px; text-align: center; font-size: 12px; color: rgba(255,255,255,.65); }
+
+/* ===== Melhorias 45-46 (Sistemas/Processos) — anexado pelo Mestre =====
+ * Origem: entregas/sistemas-processos/melhorias-45-46/os-melhorias-45-46.css
+ * Ajuste de integração: removidos os backdrop-filter de .devmode-fab/.devmode-panel
+ * (restrição do CTO: backdrop-filter só de forma seletiva, nunca fora do .dock-container).
+ * As cores de fundo já são praticamente opacas, então o visual não muda. */
+
+/* ===== 46. Gerenciador de janelas ===== */
+.wm-overlay-header { gap: 8px; }
+.wm-header-actions { display: flex; gap: 8px; align-items: center; }
+.wm-section { margin-bottom: 14px; }
+.wm-section-title {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  opacity: .78;
+  text-transform: uppercase;
+}
+.wm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.wm-card {
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 16px;
+  padding: 8px;
+  color: #fff;
+  min-width: 0;
+}
+.wm-card.is-active { border-color: rgba(120, 200, 255, .55); box-shadow: 0 0 0 1px rgba(120,200,255,.25); }
+.wm-card-preview-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+.wm-preview {
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.06));
+  border: 1px solid rgba(255,255,255,.12);
+  min-height: 96px;
+}
+.wm-preview.is-active { background: linear-gradient(180deg, rgba(90,170,255,.28), rgba(255,255,255,.08)); }
+.wm-preview-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: rgba(0,0,0,.18);
+  font-size: 10px;
+}
+.wm-preview-dot { width: 8px; height: 8px; border-radius: 50%; background: #7bd88f; flex: 0 0 auto; }
+.wm-preview-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .9; }
+.wm-preview-body {
+  min-height: 68px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px;
+}
+.wm-preview-icon { font-size: 24px; line-height: 1; }
+.wm-preview-label { font-size: 10px; opacity: .75; }
+.wm-card-meta { padding: 8px 2px 6px; }
+.wm-card-name { font-size: 13px; font-weight: 700; line-height: 1.2; }
+.wm-card-status { font-size: 11px; opacity: .72; margin-top: 2px; }
+.wm-card-actions { display: flex; gap: 6px; }
+.wm-action {
+  flex: 1;
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #fff;
+  background: rgba(255,255,255,.12);
+}
+.wm-action-open { background: rgba(80, 160, 255, .35); }
+.wm-action-close { background: rgba(255, 90, 90, .28); }
+.wm-empty { opacity: .72; font-size: 13px; padding: 10px 2px; margin: 0; }
+
+/* Overlay compacto */
+.v50-switcher-cards.wm-overlay-cards { display: block; overflow-y: auto; max-height: calc(100% - 44px); padding-right: 2px; }
+.v50-switcher-cards .wm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.wm-card-compact .wm-preview { min-height: 84px; }
+.wm-card-compact .wm-preview-body { min-height: 56px; }
+
+/* Ajuste do container existente para acomodar o gerenciador */
+.app-switcher .switcher-cards { display: block; overflow-y: auto; }
+.app-switcher .wm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* ===== 45. Modo desenvolvedor ===== */
+.devmode-fab {
+  position: absolute;
+  right: 12px;
+  bottom: 86px;
+  z-index: 1200;
+  border-radius: 14px;
+  padding: 8px 10px;
+  font: 700 12px/1 monospace;
+  color: #9fffb0;
+  background: rgba(20, 30, 24, .88);
+  border: 1px solid rgba(120,255,150,.35);
+  box-shadow: 0 8px 24px rgba(0,0,0,.35);
+  cursor: pointer;
+}
+.devmode-fab[hidden] { display: none !important; }
+
+.devmode-panel {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 84px;
+  z-index: 1300;
+  max-height: 62%;
+  display: flex;
+  flex-direction: column;
+  color: #eaf7ee;
+  background: rgba(14, 20, 18, .96);
+  border: 1px solid rgba(120,255,150,.22);
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.45);
+  overflow: hidden;
+}
+.devmode-panel[hidden] { display: none !important; }
+.devmode-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  font-size: 13px;
+}
+.devmode-header-actions { display: flex; gap: 6px; }
+.devmode-tabs { display: flex; gap: 6px; padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,.06); }
+.devmode-tab {
+  flex: 1;
+  border: 0;
+  border-radius: 10px;
+  padding: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #d7efe0;
+  background: rgba(255,255,255,.06);
+  cursor: pointer;
+}
+.devmode-tab.active { background: rgba(90, 200, 120, .24); color: #b8ffd0; }
+.devmode-body { padding: 10px; overflow: auto; min-height: 0; }
+.devmode-actions { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+.devmode-btn {
+  border: 0;
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #eefaf2;
+  background: rgba(255,255,255,.1);
+  cursor: pointer;
+}
+.devmode-btn:hover { background: rgba(255,255,255,.16); }
+.devmode-pre {
+  margin: 0;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(0,0,0,.28);
+  color: #cfead7;
+  font: 11px/1.45 ui-monospace, SFMono-Regular, Consolas, monospace;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 240px;
+  overflow: auto;
+}
+.devmode-empty, .devmode-meta { font-size: 11px; opacity: .75; margin: 4px 0; }
+.devmode-log-list { display: flex; flex-direction: column; gap: 6px; }
+.devmode-log {
+  display: grid;
+  grid-template-columns: 52px 54px 1fr;
+  gap: 6px;
+  align-items: start;
+  padding: 7px 8px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.05);
+  font-size: 10px;
+  line-height: 1.35;
+}
+.devmode-log-error { background: rgba(255,80,80,.12); color: #ffd7d7; }
+.devmode-log-warn { background: rgba(255,190,70,.12); color: #ffe9b8; }
+.devmode-log-ts { opacity: .7; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.devmode-log-level { font-weight: 700; }
+.devmode-log-msg { word-break: break-word; }
+.devmode-shortcuts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.devmode-btn-shortcut { text-align: left; min-height: 38px; }
+
+@media (max-width: 390px) {
+  .wm-grid, .v50-switcher-cards .wm-grid, .app-switcher .wm-grid { grid-template-columns: 1fr; }
+  .devmode-shortcuts { grid-template-columns: 1fr; }
+}
+
+/* =========================================================
+   Melhoria 49 — Temas Dinâmicos (entrega Design System; integrado pelo Mestre)
+   Origem: entregas/design-system/temas-dinamicos/tokens.css
+   Ajustes de integração:
+   - seletor próprio `data-tema-dinamico` (o `data-theme` é dos temas de cor em
+     themes.css e o Clássico depende de `:not([data-theme])`);
+   - anexado ao os.css (em vez de arquivo novo) para o check_static cobrir as chaves.
+   ========================================================= */
+
+/* Transição suave: a troca dos tokens recalcula background-color/color/border-color. */
+.iphone-frame,
+.iphone-frame .app-window {
+  transition: background-color 900ms ease, color 900ms ease, border-color 900ms ease, box-shadow 900ms ease;
+}
+
+/* --- Temas dinâmicos por período --- */
+.iphone-frame[data-tema-dinamico="dyn-manha"] {
+  --surface-bg: #241b2e;
+  --surface-card: rgba(38, 28, 48, 0.82);
+  --surface-elevated: rgba(48, 36, 60, 0.88);
+  --border-subtle: rgba(255, 176, 122, 0.20);
+  --text-main: #fff3e6;
+  --text-secondary: rgba(255, 227, 204, 0.66);
+  --sys-blue: #ff9f0a;
+}
+
+.iphone-frame[data-tema-dinamico="dyn-tarde"] {
+  --surface-bg: #191322;
+  --surface-card: rgba(30, 22, 40, 0.82);
+  --surface-elevated: rgba(40, 30, 52, 0.88);
+  --border-subtle: rgba(175, 82, 222, 0.22);
+  --text-main: #f6effc;
+  --text-secondary: rgba(214, 190, 240, 0.66);
+  --sys-blue: #af52de;
+}
+
+.iphone-frame[data-tema-dinamico="dyn-noite"] {
+  --surface-bg: #0b0b10;
+  --surface-card: rgba(18, 18, 26, 0.82);
+  --surface-elevated: rgba(28, 28, 40, 0.88);
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --text-main: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.65);
+  --sys-blue: #32ade6;
+}
+
+/* --- Contraste Alto sobre o noturno dinâmico (especificidade maior que dyn-noite) --- */
+.iphone-frame[data-tema-dinamico="dyn-noite"].preset-contraste-alto {
+  --surface-bg: #000000;
+  --surface-card: rgba(8, 8, 12, 0.92);
+  --surface-elevated: rgba(14, 14, 20, 0.96);
+  --border-subtle: rgba(255, 255, 255, 0.35);
+  --text-main: #ffffff;
+  --text-secondary: #e8e8ee;
+  --sys-blue: #0a84ff;
+}
+
+/* =========================================================
+   Liquid Glass — retomada segura (direção CTO §1)
+   Superfície única: apenas janelas de app (.app-window) — fixas e fora do
+   arrastar/soltar. Sem blur novo no dock, grid de ícones ou widgets.
+   ========================================================= */
+.iphone-frame .app-window {
+  background: color-mix(in srgb, var(--surface-bg) var(--material-app-fill), transparent);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+/* =========================================================
+   iOS Visual Polish (Dock, Ícones, Bloqueio e Paginação)
+   ========================================================= */
+.iphone-frame .dock {
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 10px 28px rgba(0, 0, 0, 0.22);
+}
+
+.iphone-frame .app-icon {
+  border-radius: 24%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  transition: transform 0.16s var(--motion-spring-soft), box-shadow 0.16s ease;
+}
+
+.iphone-frame .app-item:active .app-icon {
+  transform: scale(0.92);
+}
+
+.iphone-frame .page-dots {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+.iphone-frame .lock-clock {
+  letter-spacing: -2px;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.28);
+}
+
+.iphone-frame .lock-shortcut,
+.iphone-frame .lock-btn {
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 0.15s var(--motion-spring-soft), background-color 0.15s ease;
+}
+
+.iphone-frame .lock-shortcut:active,
+.iphone-frame .lock-btn:active {
+  transform: scale(0.9);
+}

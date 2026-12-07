@@ -67,7 +67,7 @@
         </span>
         <div class="battery-capsule" title="Bateria 100%">
           <div class="battery-level" id="batteryLevel"></div>
-          <span class="battery-text" id="batteryText">100</span>
+          <span class="battery-text" id="batteryText">100%</span>
         </div>
       </div>
     </header>
@@ -132,8 +132,9 @@
         </button>
       </div>
 
-      <div class="passcode-pad" id="passcodePad" hidden>
+      <div class="passcode-pad" id="passcodePad" hidden role="dialog" aria-modal="false" aria-labelledby="faceIdStatus">
         <div class="passcode-dots" id="passcodeDots"></div>
+        <div id="passcodeSr" class="sr-only" aria-live="polite"></div>
         <div class="passcode-grid" id="passcodeGrid"></div>
         <button type="button" class="passcode-cancel" id="passcodeCancel">Cancelar</button>
       </div>
@@ -728,18 +729,18 @@
           <button type="button" class="btn-dialer-delete" id="btnDialerDelete" title="Apagar dígito">⌫</button>
         </div>
         <div class="dialer-keypad">
-          <button type="button" class="dial-btn" data-key="1"><strong>1</strong><small>&nbsp;</small></button>
-          <button type="button" class="dial-btn" data-key="2"><strong>2</strong><small>ABC</small></button>
-          <button type="button" class="dial-btn" data-key="3"><strong>3</strong><small>DEF</small></button>
-          <button type="button" class="dial-btn" data-key="4"><strong>4</strong><small>GHI</small></button>
-          <button type="button" class="dial-btn" data-key="5"><strong>5</strong><small>JKL</small></button>
-          <button type="button" class="dial-btn" data-key="6"><strong>6</strong><small>MNO</small></button>
-          <button type="button" class="dial-btn" data-key="7"><strong>7</strong><small>PQRS</small></button>
-          <button type="button" class="dial-btn" data-key="8"><strong>8</strong><small>TUV</small></button>
-          <button type="button" class="dial-btn" data-key="9"><strong>9</strong><small>WXYZ</small></button>
-          <button type="button" class="dial-btn" data-key="*"><strong>*</strong><small>&nbsp;</small></button>
-          <button type="button" class="dial-btn" data-key="0"><strong>0</strong><small>+</small></button>
-          <button type="button" class="dial-btn" data-key="#"><strong>#</strong><small>&nbsp;</small></button>
+          <button type="button" class="dial-btn" data-key="1" aria-label="Dígito 1"><strong>1</strong><small>&nbsp;</small></button>
+          <button type="button" class="dial-btn" data-key="2" aria-label="Dígito 2"><strong>2</strong><small>ABC</small></button>
+          <button type="button" class="dial-btn" data-key="3" aria-label="Dígito 3"><strong>3</strong><small>DEF</small></button>
+          <button type="button" class="dial-btn" data-key="4" aria-label="Dígito 4"><strong>4</strong><small>GHI</small></button>
+          <button type="button" class="dial-btn" data-key="5" aria-label="Dígito 5"><strong>5</strong><small>JKL</small></button>
+          <button type="button" class="dial-btn" data-key="6" aria-label="Dígito 6"><strong>6</strong><small>MNO</small></button>
+          <button type="button" class="dial-btn" data-key="7" aria-label="Dígito 7"><strong>7</strong><small>PQRS</small></button>
+          <button type="button" class="dial-btn" data-key="8" aria-label="Dígito 8"><strong>8</strong><small>TUV</small></button>
+          <button type="button" class="dial-btn" data-key="9" aria-label="Dígito 9"><strong>9</strong><small>WXYZ</small></button>
+          <button type="button" class="dial-btn" data-key="*" aria-label="Asterisco"><strong>*</strong><small>&nbsp;</small></button>
+          <button type="button" class="dial-btn" data-key="0" aria-label="Dígito 0"><strong>0</strong><small>+</small></button>
+          <button type="button" class="dial-btn" data-key="#" aria-label="Cerquilha"><strong>#</strong><small>&nbsp;</small></button>
         </div>
                 <div class="dialer-history-header">
           <span>Recentes</span>
@@ -1025,7 +1026,7 @@
       <div class="set-busca">
         <input type="search" id="setBusca" placeholder="Pesquisar ajustes" aria-label="Pesquisar ajustes">
       </div>
-      <div class="set-atalhos" id="setAtalhos"></div>
+      <div class="set-atalhos" id="setAtalhos" aria-label="Atalhos das seções de Ajustes"></div>
       <div class="settings-body">
         <div class="settings-profile-card">
           <div class="profile-avatar" id="setUsuarioAvatar">Z</div>
@@ -1035,6 +1036,9 @@
           </div>
           <span class="profile-arrow">›</span>
         </div>
+
+        <!-- ═══════════════════ CONEXÕES ═══════════════════ -->
+        <div class="set-block-header">Conexões</div>
 
         <div class="settings-section">
           <div class="setting-row">
@@ -1049,8 +1053,85 @@
             <div class="set-icon-label"><span class="set-badge set-bt">ᛒ</span>Bluetooth</div>
             <span class="set-subvalue">AirPods Pro 3 ›</span>
           </div>
+          <div class="setting-row">
+            <div class="set-icon-label"><span class="set-badge set-battery">🔋</span>Saúde da Bateria</div>
+            <span class="set-subvalue-green">100% Máxima ›</span>
+          </div>
         </div>
 
+        <!-- ═══════════════════ SISTEMA ═══════════════════ -->
+        <div class="set-block-header">Sistema</div>
+
+        <!-- 5. Acessibilidade -->
+        <div class="settings-section">
+          <label>Acessibilidade</label>
+          <div class="setting-row">
+            <div class="set-icon-label"><span class="set-badge set-dark">Aa</span>Fonte mais fina</div>
+            <input type="checkbox" id="checkFonteFina">
+          </div>
+          <span class="set-subhead">Tamanho da Fonte</span>
+          <div class="set-fonte-row">
+            <button type="button" class="fonte-btn active" data-fonte-tam="normal">Normal</button>
+            <button type="button" class="fonte-btn" data-fonte-tam="grande">Grande</button>
+          </div>
+          <small class="loc-status">Dois tamanhos aplicáveis via tokens CSS. Lembrado em 'Lumina OS X:tamanhoFonte'.</small>
+        </div>
+
+        <!-- 6. Central de Controle — conteúdo injetado por os.js (v42) -->
+        <div class="settings-section" id="setCentralControle">
+          <label>Central de Controle</label>
+          <div class="set-injetado" id="setCentralAncora"></div>
+        </div>
+
+        <!-- 7. Geral -->
+        <div class="settings-section">
+          <label>Geral</label>
+          <div class="setting-row">
+            <div class="set-icon-label"><span class="set-badge set-gear">⚙️</span>Atualização de Software</div>
+            <span class="set-subvalue">7.0.0 ›</span>
+          </div>
+          <div class="update-badge-status">
+            <span>✓</span> iPhone 17 Pro Max atualizado com arquitetura modular v2.0.
+          </div>
+          <div class="setting-row">
+            <div class="set-icon-label"><span class="set-badge set-storage">💾</span>Armazenamento</div>
+            <span class="set-subvalue">128 GB de 1 TB ›</span>
+          </div>
+          <div class="storage-bar">
+            <span class="st-apps" style="width: 25%;"></span>
+            <span class="st-photos" style="width: 15%;"></span>
+            <span class="st-system" style="width: 12%;"></span>
+          </div>
+          <span class="set-subhead">Continuidade</span>
+          <p class="loc-status">AirDrop, Handoff, Área de Transferência Universal e Espelhamento (simulados localmente).</p>
+          <button type="button" class="loc-btn" id="btnAbrirContinuidade" data-open-app="continuidade">Abrir Continuidade</button>
+          <div id="v6BackupSection">
+            <span class="set-subhead">Backup e restauração</span>
+            <p class="loc-status">Exporte seus dados e preferências para um arquivo JSON. O código de acesso não é incluído. A restauração mescla os dados do backup sem apagar chaves que não estejam nele e ignora dados em formato inesperado.</p>
+            <div class="loc-coords">
+              <button type="button" class="loc-btn" id="v6ExportBackup">Exportar backup</button>
+              <button type="button" class="loc-btn loc-btn-sec" id="v6ImportBackup">Importar backup</button>
+            </div>
+            <input type="file" id="v6BackupFile" accept="application/json,.json" hidden>
+            <small class="loc-status" id="v6BackupStatus" role="status" aria-live="polite">Backup local disponível.</small>
+          </div>
+          <div id="syncSection">
+            <span class="set-subhead">Sincronizar entre dispositivos</span>
+            <p class="loc-status">Exporte as preferências e o papel de parede como um arquivo JSON e importe no outro dispositivo. Em conflitos vale a mudança mais recente, chave por chave. Código de acesso e dados pessoais não são incluídos.</p>
+            <div class="loc-coords">
+              <button type="button" class="loc-btn" id="btnSyncExport">Exportar sync</button>
+              <button type="button" class="loc-btn loc-btn-sec" id="btnSyncImport">Importar sync</button>
+            </div>
+            <input type="file" id="syncFile" accept="application/json,.json" hidden>
+            <small class="loc-status" id="syncStatus" role="status" aria-live="polite">Pronto para sincronizar.</small>
+          </div>
+          <span class="set-subhead">Dados de exemplo</span>
+          <button type="button" id="btnResetLayout" class="loc-btn loc-btn-sec" style="margin-bottom:8px;">Resetar layout</button>
+          <button type="button" id="btnResetDados" class="loc-btn loc-btn-sec">Restaurar dados de exemplo</button>
+          <small class="loc-status">Apaga notas, pastas, alarmes, conversas, histórico e apps instalados. Mantém ajustes, papel de parede, código e localização.</small>
+        </div>
+
+        <!-- 8. Papel de Parede — Galeria e Dinâmico injetados por aparencia.js -->
         <div class="settings-section">
           <label>Papel de Parede Lumina OS X</label>
           <div class="wallpaper-selector">
@@ -1062,42 +1143,33 @@
             <button type="button" class="wp-btn" data-wp="cosmic" title="Cosmic Vision" style="background: radial-gradient(ellipse at 30% 20%, #2b1055, #7597de, #000);" aria-label="Cosmic Vision"></button>
             <button type="button" class="wp-btn" data-wp="glacier" title="Glacier Blue" style="background: linear-gradient(160deg, #a1c4fd, #c2e9fb, #667eea);" aria-label="Glacier Blue"></button>
             <button type="button" class="wp-btn" data-wp="bloom" title="Bloom Pink" style="background: radial-gradient(circle at 70% 30%, #ff9a9e, #fecfef, #f6d365);" aria-label="Bloom Pink"></button>
+            <button type="button" class="wp-btn" data-wp="dawn" title="Alvorada" style="background: radial-gradient(ellipse 100% 60% at 50% 30%, #ffe9c4 0%, #fdbb2d 50%, #b57e00 100%);" aria-label="Alvorada"></button>
+            <button type="button" class="wp-btn" data-wp="midnight" title="Meia-Noite" style="background: radial-gradient(ellipse 100% 60% at 50% 30%, #190a3d 0%, #3b168c 50%, #1e0a4f 100%);" aria-label="Meia-Noite"></button>
+            <button type="button" class="wp-btn" data-wp="meadow" title="Prado Verde" style="background: radial-gradient(ellipse 100% 60% at 50% 30%, #e4fda5 0%, #54d62c 50%, #1e8449 100%);" aria-label="Prado Verde"></button>
+            <button type="button" class="wp-btn" data-wp="ember" title="Brasa" style="background: radial-gradient(ellipse at 50% 85%, #ff7a18 0%, #a8360a 45%, #1a0a05 100%);" aria-label="Brasa"></button>
+            <button type="button" class="wp-btn" data-wp="lagoon" title="Laguna" style="background: radial-gradient(circle at 30% 70%, #43e6fc 0%, #1b7fa8 45%, #062a3a 100%);" aria-label="Laguna"></button>
             <button type="button" class="wp-btn" data-wp="photo" id="btnWpPhoto" title="Foto personalizada" style="background: linear-gradient(135deg, #1c1c1e, #3a3a3c);" aria-label="Foto personalizada"></button>
           </div>
           <div style="margin-top:8px;">
             <label for="inputWpUpload" class="loc-btn loc-btn-sec" style="display:block;text-align:center;box-sizing:border-box;">Carregar imagem local</label>
             <input type="file" id="inputWpUpload" accept="image/*" hidden>
           </div>
+          <div class="set-injetado" id="setGaleriaAncora"></div>
+          <div class="set-injetado" id="setWpDinAncora"></div>
         </div>
 
+        <!-- 9. Sons e Vibração -->
         <div class="settings-section">
-          <label>Código de acesso</label>
-          <input type="password" inputmode="numeric" id="pinAtual" class="loc-input" placeholder="Código atual" maxlength="6" style="display:none">
-          <input type="password" inputmode="numeric" id="pinNovo" class="loc-input" placeholder="Novo código (4 a 6 números)" maxlength="6" aria-label="Novo código (4 a 6 números)">
-          <div class="loc-coords">
-            <button type="button" id="btnPinSalvar" class="loc-btn">Salvar código</button>
-            <button type="button" id="btnPinRemover" class="loc-btn loc-btn-sec">Remover</button>
-          </div>
-          <small id="pinStatus" class="loc-status" role="status"></small>
-        </div>
-
-        <div class="settings-section">
+          <label>Sons e Vibração</label>
           <div class="setting-row">
-            <div class="set-icon-label"><span class="set-badge set-dark">Aa</span>Fonte mais fina</div>
-            <input type="checkbox" id="checkFonteFina">
+            <div class="set-icon-label"><span class="set-badge set-sound">🔊</span>Sons Táteis (Haptics)</div>
+            <input type="checkbox" id="checkSounds" checked>
           </div>
         </div>
 
+        <!-- 10. Tela e Brilho — Temas, Dinâmicos e Presets injetados por JS -->
         <div class="settings-section">
-          <label>Tamanho da Fonte</label>
-          <div class="set-fonte-row">
-            <button type="button" class="fonte-btn active" data-fonte-tam="normal">Normal</button>
-            <button type="button" class="fonte-btn" data-fonte-tam="grande">Grande</button>
-          </div>
-          <small class="loc-status">Dois tamanhos aplicáveis via tokens CSS. Lembrado em 'Lumina OS X:tamanhoFonte'.</small>
-        </div>
-
-        <div class="settings-section">
+          <label>Tela e Brilho</label>
           <div class="setting-row">
             <div class="set-icon-label"><span class="set-badge set-dark">🌙</span>Aparência Escura</div>
             <input type="checkbox" id="checkDarkMode" checked>
@@ -1106,61 +1178,51 @@
             <div class="set-icon-label"><span class="set-badge set-island">🏝️</span>Dynamic Island Fluida</div>
             <input type="checkbox" id="checkDynamicIsland" checked>
           </div>
-          <div class="setting-row">
-            <div class="set-icon-label"><span class="set-badge set-sound">🔊</span>Sons Táteis (Haptics)</div>
-            <input type="checkbox" id="checkSounds" checked>
-          </div>
+          <div class="set-injetado" id="setTemasAncora"></div>
+          <div class="set-injetado" id="setPresetsAncora"></div>
         </div>
 
+        <!-- 11. Tela Inicial e Biblioteca de Apps -->
         <div class="settings-section">
-          <div class="setting-row">
-            <div class="set-icon-label"><span class="set-badge set-battery">🔋</span>Saúde da Bateria</div>
-            <span class="set-subvalue-green">100% Máxima ›</span>
-          </div>
-          <div class="setting-row">
-            <div class="set-icon-label"><span class="set-badge set-storage">💾</span>Armazenamento</div>
-            <span class="set-subvalue">128 GB de 1 TB ›</span>
-          </div>
-          <div class="storage-bar">
-            <span class="st-apps" style="width: 25%;"></span>
-            <span class="st-photos" style="width: 15%;"></span>
-            <span class="st-system" style="width: 12%;"></span>
-          </div>
-        </div>
-
-        <div class="settings-section">
-          <div class="setting-row">
-            <div class="set-icon-label"><span class="set-badge set-gear">⚙️</span>Atualização de Software</div>
-            <span class="set-subvalue">7.0.0 ›</span>
-          </div>
-          <div class="update-badge-status">
-            <span>✓</span> iPhone 17 Pro Max atualizado com arquitetura modular v2.0.
-          </div>
-        </div>
-
-        <div class="settings-section">
-          <div class="setting-row">
-            <div class="set-icon-label"><span class="set-badge set-dark">🌐</span>Sites em janela de app</div>
-            <input type="checkbox" id="checkJanelaChrome">
-          </div>
-          <small class="loc-status">Abre os sites do navegador numa janela popup (390 × 844) quando instalado como extensão.</small>
-        </div>
-
-        <div class="settings-section">
-          <label>Apps ocultos</label>
+          <label>Tela Inicial</label>
+          <span class="set-subhead">Organizar</span>
+          <div class="set-organizar" id="setOrganizar" aria-live="polite"></div>
+          <span class="set-subhead">Apps ocultos</span>
           <div id="ocultosLista"></div>
           <small id="ocultosVazio" class="loc-status">Nenhum app oculto.</small>
           <button type="button" id="btnRestaurarOcultos" class="loc-btn">Restaurar todos</button>
+          <div id="pilhaSection">
+            <span class="set-subhead">Pilha inteligente</span>
+            <p class="loc-status">Um widget extra que troca de assunto conforme a hora: Tempo de manhã, Agenda à tarde, Saúde no fim do dia e Música à noite.</p>
+            <label class="loc-status"><input type="checkbox" id="chkPilhaInteligente"> Mostrar a pilha na tela inicial</label>
+          </div>
         </div>
 
-        <div class="settings-section" id="pilhaSection">
-          <label>Pilha inteligente</label>
-          <p class="loc-status">Um widget extra que troca de assunto conforme a hora: Tempo de manhã, Agenda à tarde, Saúde no fim do dia e Música à noite.</p>
-          <label class="loc-status"><input type="checkbox" id="chkPilhaInteligente"> Mostrar a pilha na tela inicial</label>
+        <!-- ═══════════════════ SEGURANÇA ═══════════════════ -->
+        <div class="set-block-header">Segurança</div>
+
+        <!-- 12. Código de acesso — linha de navegação + subpágina -->
+        <div class="settings-section">
+          <div class="setting-row set-nav-row" id="setPinLinha" role="button" tabindex="0"
+               aria-expanded="false" aria-controls="pinSubpage">
+            <div class="set-icon-label"><span class="set-badge set-lock">🔒</span>Código de acesso</div>
+            <span class="set-subvalue" id="setPinValor">Desligado ›</span>
+          </div>
+          <div id="pinSubpage" hidden>
+            <input type="password" inputmode="numeric" id="pinAtual" class="loc-input" placeholder="Código atual" maxlength="6" style="display:none">
+            <input type="password" inputmode="numeric" id="pinNovo" class="loc-input" placeholder="Novo código (4 a 6 números)" maxlength="6" aria-label="Novo código (4 a 6 números)">
+            <div class="loc-coords">
+              <button type="button" id="btnPinSalvar" class="loc-btn">Salvar código</button>
+              <button type="button" id="btnPinRemover" class="loc-btn loc-btn-sec">Remover</button>
+            </div>
+            <small id="pinStatus" class="loc-status" role="status"></small>
+          </div>
         </div>
 
+        <!-- 13. Privacidade e Segurança -->
         <div class="settings-section" id="locSection">
-          <label>Localização do Tempo</label>
+          <label>Privacidade e Segurança</label>
+          <span class="set-subhead">Localização do Tempo</span>
           <p class="loc-status">Cidade e coordenadas usadas no clima. Você também pode buscar uma cidade dentro do app Tempo.</p>
           <input type="text" class="loc-input" id="locCidade" placeholder="Cidade" aria-label="Cidade" autocomplete="off">
           <div class="loc-coords">
@@ -1169,22 +1231,15 @@
           </div>
         </div>
 
-        <div class="settings-section" id="v6BackupSection">
-          <label>Backup e restauração</label>
-          <p class="loc-status">Exporte seus dados e preferências para um arquivo JSON. O código de acesso não é incluído. A restauração mescla os dados do backup sem apagar chaves que não estejam nele e ignora dados em formato inesperado.</p>
-          <div class="loc-coords">
-            <button type="button" class="loc-btn" id="v6ExportBackup">Exportar backup</button>
-            <button type="button" class="loc-btn loc-btn-sec" id="v6ImportBackup">Importar backup</button>
-          </div>
-          <input type="file" id="v6BackupFile" accept="application/json,.json" hidden>
-          <small class="loc-status" id="v6BackupStatus" role="status" aria-live="polite">Backup local disponível.</small>
-        </div>
+        <!-- ═══════════════════ LUMINA OS X ═══════════════════ -->
+        <div class="set-block-header">Lumina OS X</div>
 
         <div class="settings-section">
-          <label>Dados de exemplo</label>
-                    <button type="button" id="btnResetLayout" class="loc-btn loc-btn-sec" style="margin-bottom:8px;">Resetar layout</button>
-          <button type="button" id="btnResetDados" class="loc-btn loc-btn-sec">Restaurar dados de exemplo</button>
-          <small class="loc-status">Apaga notas, pastas, alarmes, conversas, histórico e apps instalados. Mantém ajustes, papel de parede, código e localização.</small>
+          <div class="setting-row">
+            <div class="set-icon-label"><span class="set-badge set-dark">🌐</span>Sites em janela de app</div>
+            <input type="checkbox" id="checkJanelaChrome">
+          </div>
+          <small class="loc-status">Abre os sites do navegador numa janela popup (390 × 844) quando instalado como extensão.</small>
         </div>
       </div>
     </div>
@@ -1379,6 +1434,83 @@
       </div>
     </div>
 
+    <!-- MELHORIAS 41-44: Continuidade (AirDrop, Handoff, Área de Transferência Universal, Espelhamento) -->
+    <div class="app-window" id="appContinuidade">
+      <header class="app-header">
+        <span class="app-title">Continuidade</span>
+        <button type="button" class="btn-close-app" data-close-app aria-label="Fechar">✕</button>
+      </header>
+      <div class="app-body cont-body">
+        <section class="cont-section">
+          <h3 class="cont-h">📡 AirDrop (simulado)</h3>
+          <p class="cont-p">Envie um item para um dispositivo próximo fictício. Tudo local, sem rede.</p>
+          <label class="cont-label" for="contAirdropItem">Item para enviar</label>
+          <select id="contAirdropItem" class="cont-input">
+            <option value="clipboard">Área de transferência</option>
+            <option value="nota">Nota atual/recente</option>
+            <option value="personalizado">Texto personalizado</option>
+          </select>
+          <div id="contAirdropTextoBox" class="cont-texto-box" hidden>
+            <label class="cont-label" for="contAirdropTexto">Texto personalizado</label>
+            <textarea id="contAirdropTexto" class="cont-input cont-textarea" rows="3" placeholder="Digite o texto para enviar"></textarea>
+          </div>
+          <div class="cont-label">Dispositivos próximos</div>
+          <div id="contAirdropDevices" class="cont-devices" aria-label="Dispositivos próximos"></div>
+          <div class="cont-actions">
+            <button type="button" class="cont-btn" id="btnContAirdropEnviar">Enviar por AirDrop</button>
+          </div>
+          <div class="cont-progress" id="contAirdropProg" hidden aria-hidden="true"><div class="cont-progress-bar" id="contAirdropBar"></div></div>
+          <div id="contAirdropStatus" class="cont-status" role="status" aria-live="polite">Selecione um dispositivo e envie.</div>
+          <div id="contAirdropUltimo" class="cont-muted">Nenhum envio ainda.</div>
+        </section>
+
+        <section class="cont-section">
+          <h3 class="cont-h">🔁 Handoff</h3>
+          <p class="cont-p">Continue uma tarefa em outro dispositivo simulado.</p>
+          <div id="contHandoffCard" class="cont-handoff-card"></div>
+          <div class="cont-actions cont-actions-wrap">
+            <button type="button" class="cont-btn" id="btnContHandoffContinuar">Continuar no Lumina</button>
+            <button type="button" class="cont-btn cont-btn-sec" id="btnContHandoffSave">Salvar nota atual para Handoff</button>
+            <button type="button" class="cont-btn cont-btn-sec" id="btnContHandoffSimular">Simular atividade de outro dispositivo</button>
+          </div>
+          <div id="contHandoffStatus" class="cont-status" role="status" aria-live="polite">Sem atividade no momento.</div>
+        </section>
+
+        <section class="cont-section">
+          <h3 class="cont-h">📋 Área de Transferência Universal</h3>
+          <p class="cont-p">Copie num app e cole em outro. Clipboard interno do sistema (sem depender do clipboard do navegador).</p>
+          <label class="cont-label" for="contClipboardTexto">Conteúdo da área de transferência</label>
+          <textarea id="contClipboardTexto" class="cont-input cont-textarea" rows="3" placeholder="Digite ou copie um texto aqui"></textarea>
+          <div id="contClipboardMeta" class="cont-muted">Clipboard vazio.</div>
+          <div class="cont-actions cont-actions-wrap">
+            <button type="button" class="cont-btn cont-btn-sec" id="btnContCopy">Copiar texto</button>
+            <button type="button" class="cont-btn cont-btn-sec" id="btnContCopyNote">Copiar nota atual/recente</button>
+          </div>
+          <label class="cont-label" for="contClipboardDestino">Colar em</label>
+          <select id="contClipboardDestino" class="cont-input">
+            <option value="notas">Notas (criar nova nota)</option>
+            <option value="airdrop">AirDrop (texto personalizado)</option>
+            <option value="siri">Siri (campo de pergunta)</option>
+          </select>
+          <div class="cont-actions">
+            <button type="button" class="cont-btn" id="btnContPaste">Colar no destino</button>
+          </div>
+        </section>
+
+        <section class="cont-section">
+          <h3 class="cont-h">📺 Espelhamento de dispositivos</h3>
+          <p class="cont-p">Espelhe a tela atual do Lumina em um dispositivo simulado.</p>
+          <label class="cont-label" for="contMirrorTarget">Destino</label>
+          <select id="contMirrorTarget" class="cont-input"></select>
+          <div class="cont-actions cont-actions-wrap">
+            <button type="button" class="cont-btn" id="btnContMirrorStart">Iniciar espelhamento</button>
+            <button type="button" class="cont-btn cont-btn-sec" id="btnContMirrorStop">Encerrar espelhamento</button>
+          </div>
+          <div id="contMirrorStatus" class="cont-status" role="status" aria-live="polite">Sem espelhamento ativo.</div>
+        </section>
+      </div>
+    </div>
+
     <div class="story-viewer" id="storyViewer" hidden>
       <div class="story-bars" id="storyBars"></div>
       <div class="story-head">
@@ -1435,6 +1567,9 @@
   <script src="modulos/aparencia.js"></script>
   <script src="modulos/central.js"></script>
   <script src="modulos/temas.js"></script>
+  <script src="modulos/temas-dinamicos.js"></script>
+  <script src="modulos/previsao.js"></script>
+  <script src="modulos/sync.js"></script>
   <script src="apps/arquivos.js"></script>
   <script src="apps/atalhos.js"></script>
   <script src="apps/calculadora.js"></script>
@@ -1455,6 +1590,8 @@
   <script src="modulos/camera.js"></script>
   <script src="modulos/live-activities.js"></script>
   <script src="modulos/migracoes.js"></script>
+  <script src="modulos/continuidade.js"></script>
+  <script src="modulos/devmode.js"></script>
     <script src="os.js"></script>
 </body>
 </html>
